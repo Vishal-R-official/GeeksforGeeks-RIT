@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Path Generator | GFG RIT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .learning-path-section {
+            max-width: 1200px;
+            margin: 120px auto 60px;
+            padding: 0 20px;
+        }
+
+        .generator-card {
+            background: var(--clr-bg-card);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--clr-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--clr-bg-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-md);
+            color: var(--clr-text);
+            outline: none;
+        }
+
+        .roadmap-container {
+            display: none;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar-wrapper {
+            flex: 1;
+            height: 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            margin: 0 2rem;
+            overflow: hidden;
+            border: 1px solid var(--clr-border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--clr-primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .week-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .week-card {
+            background: var(--clr-bg-card);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .week-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--clr-primary);
+        }
+
+        .week-card.completed {
+            border-color: var(--clr-primary);
+            opacity: 0.8;
+        }
+
+        .week-card.completed::after {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: var(--clr-primary);
+            font-size: 1.5rem;
+        }
+
+        .week-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(47, 141, 70, 0.15);
+            color: var(--clr-primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .complete-btn {
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-code"></i> GFG RIT
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai-mentor.html">AI Mentor</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="learning-path.html" class="active">Learning Path</a></li>
+                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="learning-path-section">
+        <div class="generator-card">
+            <div class="badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Powered</div>
+            <h1 style="margin: 1rem 0;">Smart <span class="highlight-text">Learning Path</span> Generator</h1>
+            <p style="color:var(--clr-text-muted); max-width: 600px; margin: 0 auto;">Enter your current level and goal to generate a personalized coding roadmap designed by GFG experts.</p>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Skill Level</label>
+                    <select id="skill-level">
+                        <option value="Beginner">Beginner (No experience)</option>
+                        <option value="Intermediate">Intermediate (Know basics)</option>
+                        <option value="Advanced">Advanced (Want to specialize)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Goal</label>
+                    <select id="goal">
+                        <option value="Placement">Placement Preparation</option>
+                        <option value="Competitive Programming">Competitive Programming</option>
+                        <option value="Web Dev">Full Stack Web Dev</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button id="generate-btn" class="btn btn-primary">Generate Roadmap <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div id="roadmap-section" class="roadmap-container">
+            <div class="progress-header">
+                <h3>Your Progress</h3>
+                <div class="progress-bar-wrapper">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <span id="progress-text" style="font-weight:700; color:var(--clr-primary);">0%</span>
+            </div>
+
+            <div id="week-list" class="week-cards">
+                <!-- Weekly cards injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const generateBtn = document.getElementById('generate-btn');
+        const roadmapSection = document.getElementById('roadmap-section');
+        const weekList = document.getElementById('week-list');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+
+        let currentRoadmap = [];
+        let userEmail = localStorage.getItem('gfg_user_email');
+        let currentRoadmapKey = '';
+
+        // Simple login simulation
+        if (!userEmail) {
+            userEmail = prompt("Please enter your email to save your progress:");
+            if (userEmail) localStorage.setItem('gfg_user_email', userEmail);
+        }
+
+        const roadmaps = {
+            "Placement-Beginner": [
+                { title: "Basics of Programming", desc: "Syntax, Variables, Basic I/O, and Data Types in C++/Java." },
+                { title: "Control Flow", desc: "Loops, Conditions, and logic building exercises." },
+                { title: "Arrays & Strings", desc: "Mastering fundamental linear structures." },
+                { title: "Recursion & Backtracking", desc: "Understanding functional calls and state space search." },
+                { title: "Linked Lists & Stacks", desc: "Implementation and common interview problems." }
+            ],
+            "Web Dev-Beginner": [
+                { title: "HTML/CSS Fundamentals", desc: "Building semantic layouts and responsive design." },
+                { title: "JavaScript Basics", desc: "DOM manipulation, events, and essential JS syntax." },
+                { title: "Modern CSS & Flexbox", desc: "Advanced styling techniques and layout systems." },
+                { title: "Frontend Frameworks", desc: "Intro to React/Vue and component-based thinking." },
+                { title: "Node.js Basics", desc: "Server-side JavaScript and RESTful APIs." }
+            ]
+        };
+
+        generateBtn.addEventListener('click', async () => {
+            const level = document.getElementById('skill-level').value;
+            const goal = document.getElementById('goal').value;
+            currentRoadmapKey = `${goal}-${level}`;
+            
+            const data = roadmaps[currentRoadmapKey] || roadmaps["Placement-Beginner"];
+            
+            // Fetch progress from MongoDB
+            let completedWeeks = [];
+            if (userEmail) {
+                try {
+                    const response = await fetch(`/api/user-progress/${userEmail}/${currentRoadmapKey}`);
+                    const result = await response.json();
+                    if (result.success) {
+                        completedWeeks = result.data.completedWeeks;
+                    }
+                } catch (error) {
+                    console.error("Failed to fetch progress:", error);
+                }
+            }
+
+            renderRoadmap(data, completedWeeks);
+        });
+
+        function renderRoadmap(data, completedWeeks = []) {
+            currentRoadmap = data;
+            roadmapSection.style.display = 'flex';
+            weekList.innerHTML = '';
+            
+            data.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'week-card';
+                if (completedWeeks.includes(index)) card.classList.add('completed');
+                card.id = `week-${index}`;
+                
+                const isComp = card.classList.contains('completed');
+                
+                card.innerHTML = `
+                    <div class="week-tag">Week ${index + 1}</div>
+                    <h3 style="margin-bottom:0.5rem;">${item.title}</h3>
+                    <p style="color:var(--clr-text-muted); font-size:0.9rem;">${item.desc}</p>
+                    <button class="btn ${isComp ? 'btn-primary' : 'btn-outline'} small complete-btn" onclick="toggleComplete(${index})">
+                        ${isComp ? '<i class="fa-solid fa-check"></i> Completed' : 'Mark as Completed'}
+                    </button>
+                `;
+                weekList.appendChild(card);
+            });
+            updateProgress();
+            roadmapSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function toggleComplete(index) {
+            const card = document.getElementById(`week-${index}`);
+            card.classList.toggle('completed');
+            
+            const btn = card.querySelector('button');
+            if (card.classList.contains('completed')) {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Completed';
+                btn.classList.replace('btn-outline', 'btn-primary');
+            } else {
+                btn.innerHTML = 'Mark as Completed';
+                btn.classList.replace('btn-primary', 'btn-outline');
+            }
+            updateProgress();
+
+            // Save to MongoDB
+            if (userEmail && currentRoadmapKey) {
+                const completed = Array.from(document.querySelectorAll('.week-card.completed'))
+                                     .map(c => parseInt(c.id.replace('week-', '')));
+                
+                try {
+                    await fetch('/api/user-progress', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: userEmail, roadmapKey: currentRoadmapKey, completedWeeks: completed })
+                    });
+                } catch (error) {
+                    console.error("Failed to save progress:", error);
+                }
+            }
+        }
+
+        function updateProgress() {
+            const total = currentRoadmap.length;
+            const completed = document.querySelectorAll('.week-card.completed').length;
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+            
+            progressFill.style.width = `${percentage}%`;
+            progressText.textContent = `${percentage}%`;
+        }
+    </script>
+    <!-- Dynamic Particles -->
+    <script src="js/floating-particles.js"></script>
+</body>
+</html>

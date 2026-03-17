@@ -1,0 +1,50 @@
+# Connect Frontend to MongoDB Database
+
+This plan outlines the steps to build a Node.js/Express backend to connect your static HTML/JS frontend to a MongoDB database.
+
+## User Action Required
+Once the backend files are generated, you will need to:
+1. Go to your MongoDB Atlas account and get your **Connection String**.
+2. Paste that string into a `.env` file that we will create.
+3. Start the node server locally to test it.
+
+## Proposed Changes
+
+### Backend Infrastructure
+We will create the following files in the root folder (`GeeksForGeeks`):
+
+#### [NEW] `package.json`
+Will contain the project metadata and dependencies: `express`, `mongoose` (to talk to MongoDB), `cors` (to allow our frontend to talk to our backend smoothly), and `dotenv` (to hide your connection string).
+
+#### [NEW] `.env`
+A hidden configuration file to store your `MONGODB_URI`.
+
+#### [NEW] `server.js`
+The core backend server file. It will:
+- Connect securely to MongoDB Atlas.
+- Serve the static frontend files (HTML, CSS, JS).
+- Define a `Registration` model (name, collegeId, email).
+- Define a `Contact` model (name, email, message).
+- Expose POST endpoints: `/api/register` and `/api/contact` to receive form data and save it to the database.
+
+---
+
+### Frontend Updates
+
+#### [MODIFY] [index.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/index.html)
+- Add `id` attributes to the Contact form and Registration form.
+- Add `id` or `name` attributes to all form inputs so our JavaScript can retrieve the typed values.
+
+#### [MODIFY] [js/script.js](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/js/script.js)
+- Add Event Listeners for the `submit` event of the Contact and Registration forms.
+- Prevent the default page reload (`e.preventDefault()`).
+- Gather the input data and send it securely via `fetch("/api/register", {...})` to the backend.
+- Display a success message to the user upon successful database insertion.
+
+## Verification Plan
+### Manual Verification
+1. We will run `npm install` and `node server.js`.
+2. Open `http://localhost:3000` in the browser.
+3. Fill out the "Contact Us" and "Event Registration" forms.
+4. Verify success messages appear on the screen.
+5. Have the user check their MongoDB Atlas Collections dashboard to confirm the data was successfully saved.

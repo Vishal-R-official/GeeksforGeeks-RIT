@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | GFG Campus Club - RIT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .page-hero { background: linear-gradient(135deg, var(--clr-bg-surface) 0%, #0a200f 100%); padding: 140px 5% 60px; text-align:center; border-bottom:1px solid var(--clr-border); }
+        .page-hero p { color:var(--clr-text-muted); max-width:600px; margin:0 auto; font-size:1.1rem; }
+        .blog-card-full { background:var(--clr-bg-card); border:1px solid var(--clr-border); border-radius:var(--radius-md); overflow:hidden; transition: transform 0.3s, box-shadow 0.3s; display:flex; flex-direction:column; }
+        .blog-card-full:hover { transform:translateY(-6px); box-shadow:0 14px 45px rgba(47,141,70,0.18); border-color:rgba(47,141,70,0.45); }
+        .bc-img { 
+            height: 200px; 
+            overflow: hidden; 
+            position: relative;
+        }
+        .bc-img img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .blog-card-full:hover .bc-img img { transform: scale(1.06); }
+        .bc-body { padding:1.5rem; flex:1; display:flex; flex-direction:column; }
+        .bc-meta { display:flex; align-items:center; gap:1rem; margin:0.8rem 0; color:var(--clr-text-muted); font-size:0.85rem; }
+        .bc-meta span { display:flex; align-items:center; gap:0.3rem; }
+        .bc-body p { color:var(--clr-text-muted); flex:1; line-height:1.7; }
+        .filter-bar { display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+        .filter-btn { padding:8px 20px; border-radius:20px; border:1px solid var(--clr-border); background:transparent; color:var(--clr-text-muted); cursor:pointer; font-family:var(--font-body); transition:all 0.2s; font-size:0.9rem; }
+        .filter-btn.active, .filter-btn:hover { background:var(--clr-primary); border-color:var(--clr-primary); color:#fff; }
+        .write-cta { background:linear-gradient(135deg, var(--clr-bg-card), #0a200f); border:1px solid var(--clr-primary-light); border-radius:var(--radius-lg); padding:3rem; text-align:center; margin-top:3rem; }
+        .read-more-btn { 
+            display: inline-flex; align-items: center; gap: 0.4rem; 
+            margin-top: auto; padding-top: 1.2rem;
+            font-weight: 600; color: var(--clr-primary); font-size: 0.9rem;
+            transition: gap 0.2s;
+        }
+        .read-more-btn:hover { gap: 0.7rem; color: var(--clr-primary-hover); }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-code"></i> GFG RIT</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai-mentor.html">AI Mentor</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="learning-path.html">Learning Path</a></li>
+                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="blog.html" class="active">Blogs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="register.html" class="btn btn-primary small">Join Us</a>
+            <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="badge"><i class="fa-solid fa-pen-nib"></i> Blogs & Insights</div>
+        <h1>Knowledge Shared is <span class="highlight-text">Knowledge Multiplied</span></h1>
+        <p>Interview experiences, tutorials, and event recaps written by your fellow RIT coders.</p>
+    </div>
+
+    <main>
+        <section>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Posts</button>
+                <button class="filter-btn" data-filter="interview">Interview Experience</button>
+                <button class="filter-btn" data-filter="tutorial">Tutorial</button>
+                <button class="filter-btn" data-filter="recap">Event Recap</button>
+                <button class="filter-btn" data-filter="dsa">DSA</button>
+            </div>
+
+            <div class="grid-3" id="blog-grid">
+                <div class="blog-card-full" data-category="interview">
+                    <div class="bc-img">
+                        <img src="images/blog-amazon.png" alt="Amazon SDE Interview Experience" loading="lazy">
+                    </div>
+                    <div class="bc-body">
+                        <span class="tag">Interview Experience</span>
+                        <h3>How I cracked Amazon SDE Intern</h3>
+                        <div class="bc-meta">
+                            <span><i class="fa-solid fa-user"></i> Rahul Gupta</span>
+                            <span><i class="fa-solid fa-clock"></i> 8 min read</span>
+                        </div>
+                        <p>A detailed walkthrough of my preparation journey, the rounds I faced, and the DP problem that sealed the deal.</p>
+                        <a href="#" class="read-more-btn">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card-full" data-category="tutorial">
+                    <div class="bc-img">
+                        <img src="images/blog-react.png" alt="React Hooks Tutorial" loading="lazy">
+                    </div>
+                    <div class="bc-body">
+                        <span class="tag">Tutorial</span>
+                        <h3>Understanding React Hooks In Depth</h3>
+                        <div class="bc-meta">
+                            <span><i class="fa-solid fa-user"></i> Priya Sharma</span>
+                            <span><i class="fa-solid fa-clock"></i> 12 min read</span>
+                        </div>
+                        <p>A beginner-friendly guide to useState, useEffect, useContext, and custom hooks with real-world examples.</p>
+                        <a href="#" class="read-more-btn">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card-full" data-category="recap">
+                    <div class="bc-img">
+                        <img src="images/blog-web3.png" alt="Web3 Workshop Recap" loading="lazy">
+                    </div>
+                    <div class="bc-body">
+                        <span class="tag">Event Recap</span>
+                        <h3>Highlights from the Web3 Workshop</h3>
+                        <div class="bc-meta">
+                            <span><i class="fa-solid fa-user"></i> Aman Singh</span>
+                            <span><i class="fa-solid fa-clock"></i> 5 min read</span>
+                        </div>
+                        <p>We built our first dApp and explored the basics of smart contracts. Here's what we learned in one day.</p>
+                        <a href="#" class="read-more-btn">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card-full" data-category="dsa">
+                    <div class="bc-img">
+                        <img src="images/blog-graph.png" alt="Graph Algorithms Guide" loading="lazy">
+                    </div>
+                    <div class="bc-body">
+                        <span class="tag">DSA</span>
+                        <h3>A Visual Guide to Graph Algorithms</h3>
+                        <div class="bc-meta">
+                            <span><i class="fa-solid fa-user"></i> Neha Patel</span>
+                            <span><i class="fa-solid fa-clock"></i> 15 min read</span>
+                        </div>
+                        <p>BFS, DFS, Dijkstra, and Bellman-Ford explained visually with diagrams and code in Python and Java.</p>
+                        <a href="#" class="read-more-btn">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card-full" data-category="interview">
+                    <div class="bc-img">
+                        <img src="images/blog-goldman.png" alt="Goldman Sachs Internship Journey" loading="lazy">
+                    </div>
+                    <div class="bc-body">
+                        <span class="tag">Interview Experience</span>
+                        <h3>My Goldman Sachs Summer Internship Journey</h3>
+                        <div class="bc-meta">
+                            <span><i class="fa-solid fa-user"></i> Karan Kumar</span>
+                            <span><i class="fa-solid fa-clock"></i> 7 min read</span>
+                        </div>
+                        <p>How I prepared for quantitative reasoning, coding tests, and the final HR round at Goldman Sachs.</p>
+                        <a href="#" class="read-more-btn">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-card-full" data-category="tutorial">
+                    <div class="bc-img">
+                        <img src="images/blog-nodejs.png" alt="Node.js REST API Tutorial" loading="lazy">
+                    </div>
+                    <div class="bc-body">
+                        <span class="tag">Tutorial</span>
+                        <h3>Building REST APIs with Node.js & MongoDB</h3>
+                        <div class="bc-meta">
+                            <span><i class="fa-solid fa-user"></i> Alex Raj</span>
+                            <span><i class="fa-solid fa-clock"></i> 10 min read</span>
+                        </div>
+                        <p>Step-by-step guide to building a REST API with Express.js, Mongoose schemas, and proper error handling.</p>
+                        <a href="#" class="read-more-btn">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="write-cta">
+                <i class="fa-solid fa-feather-pointed" style="font-size:2.5rem;color:var(--clr-primary);display:block;margin-bottom:1rem;"></i>
+                <h3>Have a Story to Share?</h3>
+                <p style="color:var(--clr-text-muted);max-width:500px;margin:0 auto 1.5rem;">Got an interview experience, tutorial, or project walkthrough? Help your fellow coders level up!</p>
+                <a href="contact.html" class="btn btn-primary">Submit a Blog Post <i class="fa-solid fa-paper-plane"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <footer><p>© 2026 GeeksforGeeks Campus Club RIT. All rights reserved.</p></footer>
+    <script src="js/script.js"></script>
+    <script src="js/gamification.js"></script>
+    <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            document.querySelectorAll('.blog-card-full').forEach(card => {
+                card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+            });
+        });
+    });
+    </script>
+</body>
+</html>

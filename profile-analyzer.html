@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GFG Profile Analyzer | GFG RIT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .analyzer-section {
+            max-width: 900px;
+            margin: 120px auto 60px;
+            padding: 0 20px;
+        }
+
+        .analyzer-card {
+            background: var(--clr-bg-card);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .input-group-premium {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 2rem auto;
+            background: var(--clr-bg-surface);
+            padding: 8px;
+            border-radius: 50px;
+            border: 1px solid var(--clr-border);
+            transition: border-color 0.3s;
+        }
+
+        .input-group-premium:focus-within {
+            border-color: var(--clr-primary);
+        }
+
+        .input-group-premium input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 0 1.5rem;
+            color: var(--clr-text);
+            outline: none;
+        }
+
+        .input-group-premium .btn {
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+        }
+
+        .analysis-results {
+            display: none;
+            flex-direction: column;
+            gap: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .result-card {
+            background: var(--clr-bg-card);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+
+        .difficulty-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .diff-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            transition: width 1s ease;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            background: rgba(47, 141, 70, 0.1);
+            border: 1px solid rgba(47, 141, 70, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--clr-primary);
+        }
+
+        .tag.weak {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .results-grid { grid-template-columns: 1fr; }
+            .input-group-premium { flex-direction: column; border-radius: 20px; padding: 1.5rem; }
+            .input-group-premium input { padding: 1rem 0; }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-code"></i> GFG RIT
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai-mentor.html">AI Mentor</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="learning-path.html">Learning Path</a></li>
+                <li><a href="profile-analyzer.html" class="active">Analyzer</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="analyzer-section">
+        <div class="analyzer-card">
+            <div class="badge"><i class="fa-solid fa-chart-line"></i> Profile Insights</div>
+            <h1 style="margin: 1rem 0;">GFG <span class="highlight-text">Profile Analyzer</span></h1>
+            <p style="color:var(--clr-text-muted);">Paste your GeeksforGeeks profile URL to get a detailed breakdown of your coding performance and areas for improvement.</p>
+            
+            <div class="input-group-premium">
+                <i class="fa-solid fa-link" style="margin-left:1.5rem; color:var(--clr-text-muted);"></i>
+                <input type="text" id="profile-url" placeholder="https://www.geeksforgeeks.org/user/username/">
+                <button id="analyze-btn" class="btn btn-primary">Analyze Profile</button>
+            </div>
+        </div>
+
+        <div id="results-area" class="analysis-results">
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>Overall Stats</h3>
+                    <div style="text-align:center; padding: 2rem 0;">
+                        <h2 style="font-size:3.5rem; color:var(--clr-primary); margin:0;" id="total-solved">--</h2>
+                        <p style="color:var(--clr-text-muted);">Total Problems Solved</p>
+                    </div>
+                    <div class="difficulty-items">
+                        <div class="difficulty-item">
+                            <div class="diff-label"><span>Easy</span><span id="easy-count">--</span></div>
+                            <div class="progress-bar"><div class="fill" id="easy-fill" style="background:#2f8d46;"></div></div>
+                        </div>
+                        <div class="difficulty-item">
+                            <div class="diff-label"><span>Medium</span><span id="medium-count">--</span></div>
+                            <div class="progress-bar"><div class="fill" id="medium-fill" style="background:#f59e0b;"></div></div>
+                        </div>
+                        <div class="difficulty-item">
+                            <div class="diff-label"><span>Hard</span><span id="hard-count">--</span></div>
+                            <div class="progress-bar"><div class="fill" id="hard-fill" style="background:#ef4444;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h3>Strengths & Weaknesses</h3>
+                    <p style="font-size:0.9rem; color:var(--clr-text-muted); margin-bottom: 1.5rem;">Based on your problem-solving patterns.</p>
+                    
+                    <h4 style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px;">Strengths</h4>
+                    <div class="tag-cloud" id="strengths-tags">
+                        <!-- Tags injected -->
+                    </div>
+
+                    <h4 style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; margin-top:2rem;">Weak Areas</h4>
+                    <div class="tag-cloud" id="weak-tags">
+                        <!-- Tags injected -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card" style="text-align:center;">
+                <h3>Global Ranking</h3>
+                <div style="font-size:2.5rem; font-weight:800; color:var(--clr-text-heading); margin: 1rem 0;" id="global-rank">#--</div>
+                <p style="color:var(--clr-text-muted);">You are in the top 5% of contributors this month!</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const resultsArea = document.getElementById('results-area');
+        const urlInput = document.getElementById('profile-url');
+
+        let userEmail = localStorage.getItem('gfg_user_email');
+        if (!userEmail) {
+            userEmail = prompt("Please enter your email to save your analysis results:");
+            if (userEmail) localStorage.setItem('gfg_user_email', userEmail);
+        }
+
+        analyzeBtn.addEventListener('click', () => {
+            const url = urlInput.value.trim();
+            if (!url) {
+                alert("Please enter a valid GFG profile URL.");
+                return;
+            }
+
+            analyzeBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Analyzing...';
+            analyzeBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                const mockData = {
+                    total: 452,
+                    easy: 210,
+                    medium: 185,
+                    hard: 57,
+                    rank: "12,450",
+                    strengths: ['Arrays', 'Strings', 'Greedy', 'Bit Manipulation'],
+                    weaknesses: ['Dynamic Programming', 'Graphs', 'Segment Trees']
+                };
+
+                showResults(mockData);
+                saveAnalysis(url, mockData);
+
+                analyzeBtn.innerHTML = 'Analyze Profile';
+                analyzeBtn.disabled = false;
+            }, 2000);
+        });
+
+        function showResults(data) {
+            resultsArea.style.display = 'flex';
+            
+            document.getElementById('total-solved').textContent = data.total;
+            document.getElementById('easy-count').textContent = data.easy;
+            document.getElementById('medium-count').textContent = data.medium;
+            document.getElementById('hard-count').textContent = data.hard;
+            document.getElementById('global-rank').textContent = '#' + data.rank;
+
+            // Progress fills
+            document.getElementById('easy-fill').style.width = (data.easy / data.total * 100) + '%';
+            document.getElementById('medium-fill').style.width = (data.medium / data.total * 100) + '%';
+            document.getElementById('hard-fill').style.width = (data.hard / data.total * 100) + '%';
+
+            // Tags
+            const strengthCloud = document.getElementById('strengths-tags');
+            strengthCloud.innerHTML = data.strengths.map(s => `<span class="tag">${s}</span>`).join('');
+
+            const weakCloud = document.getElementById('weak-tags');
+            weakCloud.innerHTML = data.weaknesses.map(w => `<span class="tag weak">${w}</span>`).join('');
+
+            resultsArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function saveAnalysis(url, data) {
+            if (!userEmail) return;
+
+            try {
+                await fetch('/api/save-analysis', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: userEmail,
+                        profileUrl: url,
+                        stats: {
+                            total: data.total,
+                            easy: data.easy,
+                            medium: data.medium,
+                            hard: data.hard,
+                            rank: data.rank
+                        },
+                        strengths: data.strengths,
+                        weaknesses: data.weaknesses
+                    })
+                });
+            } catch (error) {
+                console.error("Failed to save analysis:", error);
+            }
+        }
+    </script>
+</body>
+</html>
