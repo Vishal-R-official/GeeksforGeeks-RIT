@@ -29,24 +29,40 @@
         .tbox span { display:block; font-size:1.8rem; font-weight:700; color:var(--clr-primary); }
         .tbox small { color: var(--clr-text-muted); font-size:0.75rem; }
     </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
+    <!-- Navbar -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo"><i class="fa-solid fa-code"></i> GFG RIT</a>
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-code"></i> GFG RIT
+            </a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="ai-mentor.html">AI Mentor</a></li>
                 <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="learning-path.html">Learning Path</a></li>
-                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Tools <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-path.html">Learning Path</a></li>
+                        <li><a href="profile-analyzer.html">GFG Analyzer</a></li>
+                    </ul>
+                </li>
                 <li><a href="events.html" class="active">Events</a></li>
                 <li><a href="resources.html">Resources</a></li>
-                <li><a href="community.html">Community</a></li>
-                <li><a href="blog.html">Blogs</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Community <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="community.html">Team Finder</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </li>
             </ul>
-            <a href="register.html" class="btn btn-primary small">Join Us</a>
+            <div class="nav-auth">
+                <a href="register.html" class="btn btn-primary small" style="text-decoration:none; white-space:nowrap;"><i class="fa-solid fa-user-plus"></i> Join Us</a>
+            </div>
             <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
         </div>
     </nav>
@@ -71,7 +87,7 @@
                     <div class="tbox"><span id="cd-mins">00</span><small>Mins</small></div>
                     <div class="tbox"><span id="cd-secs">00</span><small>Secs</small></div>
                 </div>
-                <a href="register.html" class="btn btn-primary">Register Now <i class="fa-solid fa-arrow-right"></i></a>
+                <button onclick="openGenericRegModal()" class="btn btn-primary">Register Now <i class="fa-solid fa-arrow-right"></i></button>
             </div>
 
             <div class="tabs" style="margin-bottom:2rem;">
@@ -80,95 +96,10 @@
             </div>
 
             <div class="tab-content active" id="upcoming">
-                <div class="grid-2">
-                    <div class="event-card-full">
-                        <div class="ec-header">
-                            <div style="display:flex;justify-content:space-between;align-items:start;">
-                                <div>
-                                    <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Oct 15</span>
-                                    <h3 style="color:#fff;margin-top:0.5rem;">DSA Sprint #4</h3>
-                                </div>
-                                <span class="event-prize"><i class="fa-solid fa-trophy"></i> ₹5,000 Prize</span>
-                            </div>
-                        </div>
-                        <div class="ec-body">
-                            <p>Master Dynamic Programming with expert guidance and live mock contests. Perfect for interview preparation.</p>
-                            <div class="event-meta">
-                                <span><i class="fa-solid fa-clock"></i> 9AM – 5PM</span>
-                                <span><i class="fa-solid fa-location-dot"></i> CS Block, RIT</span>
-                                <span><i class="fa-solid fa-users"></i> 80 seats</span>
-                            </div>
-                            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
-                                <button class="btn btn-primary" onclick="openEventModal('DSA Sprint #4', 'Oct 15')">Register Now</button>
-                                <button class="btn btn-outline" onclick="openDetailsModal('DSA Sprint #4')">View Details</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="event-card-full">
-                        <div class="ec-header">
-                            <div style="display:flex;justify-content:space-between;align-items:start;">
-                                <div>
-                                    <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Oct 22</span>
-                                    <h3 style="color:#fff;margin-top:0.5rem;">Hackathon: CodeRIT 2.0</h3>
-                                </div>
-                                <span class="event-prize"><i class="fa-solid fa-trophy"></i> ₹25,000 Prize Pool</span>
-                            </div>
-                        </div>
-                        <div class="ec-body">
-                            <p>24-hour hackathon to build innovative solutions for campus problems. Team up, build fast, and present to judges.</p>
-                            <div class="event-meta">
-                                <span><i class="fa-solid fa-clock"></i> 24 Hours</span>
-                                <span><i class="fa-solid fa-location-dot"></i> Main Auditorium</span>
-                                <span><i class="fa-solid fa-users"></i> 150 seats</span>
-                            </div>
-                            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
-                                <button class="btn btn-primary" onclick="openEventModal('CodeRIT 2.0', 'Oct 22')">Register Now</button>
-                                <button class="btn btn-outline" onclick="openDetailsModal('CodeRIT 2.0')">View Details</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="event-card-full">
-                        <div class="ec-header">
-                            <div>
-                                <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Nov 5</span>
-                                <h3 style="color:#fff;margin-top:0.5rem;">System Design Workshop</h3>
-                            </div>
-                        </div>
-                        <div class="ec-body">
-                            <p>Learn how to design scalable systems like Netflix and Uber. Covers load balancing, caching, and distributed systems.</p>
-                            <div class="event-meta">
-                                <span><i class="fa-solid fa-clock"></i> 10AM – 2PM</span>
-                                <span><i class="fa-solid fa-location-dot"></i> Seminar Hall B</span>
-                                <span><i class="fa-solid fa-users"></i> 60 seats</span>
-                            </div>
-                            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
-                                <button class="btn btn-primary" onclick="openEventModal('System Design Workshop', 'Nov 5')">Register Now</button>
-                                <button class="btn btn-outline" onclick="openDetailsModal('System Design Workshop')">View Details</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="event-card-full">
-                        <div class="ec-header">
-                            <div>
-                                <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">Nov 18</span>
-                                <h3 style="color:#fff;margin-top:0.5rem;">Resume & Mock Interview Day</h3>
-                            </div>
-                        </div>
-                        <div class="ec-body">
-                            <p>Get your resume reviewed by industry professionals and practice mock interviews for top tech companies.</p>
-                            <div class="event-meta">
-                                <span><i class="fa-solid fa-clock"></i> 10AM – 4PM</span>
-                                <span><i class="fa-solid fa-location-dot"></i> CS Lab 3</span>
-                                <span><i class="fa-solid fa-users"></i> 40 seats</span>
-                            </div>
-                            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
-                                <button class="btn btn-primary" onclick="openEventModal('Mock Interview Day', 'Nov 18')">Register Now</button>
-                                <button class="btn btn-outline" onclick="openDetailsModal('Mock Interview Day')">View Details</button>
-                            </div>
-                        </div>
+                <div class="grid-2" id="dynamic-events-grid">
+                    <div style="text-align:center; padding:2rem; grid-column:1 / -1; color:var(--clr-text-muted);">
+                        <i class="fa-solid fa-spinner fa-spin" style="font-size:2rem; margin-bottom:1rem; color:var(--clr-primary);"></i>
+                        <p>Loading upcoming events...</p>
                     </div>
                 </div>
             </div>
@@ -192,26 +123,34 @@
         </section>
     </main>
 
-    <!-- Event Registration Modal -->
+    <!-- Event/Team Registration Modal -->
     <div class="modal" id="event-modal">
         <div class="modal-content">
             <span class="close-modal" onclick="closeEvtModal()">×</span>
-            <h2><i class="fa-solid fa-ticket" style="color:var(--clr-primary)"></i> Register for <span id="modal-event-name">Event</span></h2>
-            <p style="color:var(--clr-text-muted)">Date: <strong id="modal-event-date" style="color:var(--clr-text-heading)">--</strong></p>
+            <h2><i class="fa-solid fa-people-group" style="color:var(--clr-primary)"></i> Team Registration</h2>
+            <p style="color:var(--clr-text-muted)">Register your team for <strong id="modal-event-name" style="color:var(--clr-text-heading)">Event</strong></p>
             <form id="event-reg-form" style="margin-top:1.5rem;">
                 <div class="form-group" style="margin-bottom:1rem;">
-                    <label>Full Name</label>
-                    <input type="text" id="ev-name" placeholder="Full Name" required>
+                    <label>Team Name</label>
+                    <input type="text" id="ev-team-name" placeholder="Enter Team Name" required>
                 </div>
                 <div class="form-group" style="margin-bottom:1rem;">
-                    <label>College ID</label>
-                    <input type="text" id="ev-college-id" placeholder="College ID" required>
+                    <label>Number of Team Members</label>
+                    <input type="number" id="ev-team-count" min="1" max="5" value="3" required>
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label>Member Name (Self)</label>
+                    <input type="text" id="ev-name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label>Leader Contact Email</label>
+                    <input type="email" id="ev-email" placeholder="Leader's Email Address" required>
                 </div>
                 <div class="form-group" style="margin-bottom:1.5rem;">
-                    <label>Email</label>
-                    <input type="email" id="ev-email" placeholder="Email Address" required>
+                    <label>Leader Contact Number</label>
+                    <input type="tel" id="ev-phone" placeholder="Contact number" required>
                 </div>
-                <button type="submit" class="btn btn-primary w-100" id="ev-submit-btn">Confirm Registration</button>
+                <button type="submit" class="btn btn-primary w-100" id="ev-submit-btn">Complete Team Registration</button>
                 <p id="ev-feedback" style="display:none;margin-top:1rem;font-weight:bold;text-align:center;"></p>
             </form>
         </div>
@@ -222,7 +161,7 @@
             <span class="close-modal" onclick="document.getElementById('details-modal').classList.remove('active')">×</span>
             <h2 id="det-title"></h2>
             <p id="det-body" style="color:var(--clr-text-muted);line-height:1.8;"></p>
-            <a href="register.html" class="btn btn-primary" style="margin-top:1.5rem;">Register Now</a>
+            <button onclick="openGenericRegModal()" class="btn btn-primary" style="margin-top:1.5rem;">Register Now</button>
         </div>
     </div>
 
@@ -244,10 +183,9 @@
     updateCountdown(); setInterval(updateCountdown, 1000);
 
     let currentEvent = '';
-    function openEventModal(name, date) {
-        currentEvent = name;
-        document.getElementById('modal-event-name').textContent = name;
-        document.getElementById('modal-event-date').textContent = date;
+    function openGenericRegModal(name) {
+        currentEvent = name || document.getElementById('det-title').textContent || 'Next Event';
+        document.getElementById('modal-event-name').textContent = currentEvent;
         document.getElementById('event-modal').classList.add('active');
         document.body.style.overflow = 'hidden';
     }
@@ -272,38 +210,142 @@
         if (e.target.id === 'details-modal') { e.target.classList.remove('active'); document.body.style.overflow='auto'; }
     });
 
+    // Dynamic Events Fetch API
+    let allEventsData = [];
+    
+    // Fallback events in case DB is empty or fails
+    const fallbackEvents = [
+        {
+            _id: 'db-fallback-1',
+            title: 'Global Hackathon 2026',
+            date: new Date(Date.now() + 5*86400000).toISOString(),
+            description: 'Join thousands of developers in our flagship 48-hour global hackathon. Build innovative AI solutions and win amazing prizes!',
+            link: '#'
+        },
+        {
+            _id: 'db-fallback-2',
+            title: 'Data Structures Sprint',
+            date: new Date(Date.now() + 12*86400000).toISOString(),
+            description: 'Master advanced Data Structures and Algorithms with industry experts. Perfect for upcoming internship interviews.',
+            link: '#'
+        },
+        {
+            _id: 'db-fallback-3',
+            title: 'Web3 & Blockchain Seminar',
+            date: new Date(Date.now() + 20*86400000).toISOString(),
+            description: 'Demystifying Web3, smart contracts, and decentralized applications. Explore the future of tech with our special guest speaker.',
+            link: '#'
+        }
+    ];
+
+    function renderEventsToGrid(grid, eventsArray) {
+        grid.innerHTML = eventsArray.map(ev => {
+            const d = new Date(ev.date);
+            return `
+            <div class="event-card-full">
+                <div class="ec-header">
+                    <div>
+                        <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;">${d.toLocaleDateString()}</span>
+                        <h3 style="color:#fff;margin-top:0.5rem;">${ev.title}</h3>
+                    </div>
+                </div>
+                <div class="ec-body">
+                    <p style="color:var(--clr-text-muted); line-height:1.6; min-height:60px;">${ev.description}</p>
+                    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+                        <button class="btn btn-primary" onclick="joinBackendEvent('${ev._id}')">Join Event <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn btn-outline" onclick="openDetailsModal('${ev.title}')">More Info</button>
+                    </div>
+                </div>
+            </div>
+            `;
+        }).join('');
+    }
+
+    async function loadEvents() {
+        const grid = document.getElementById('dynamic-events-grid');
+        try {
+            const res = await fetch('/api/events');
+            const data = await res.json();
+            if (res.ok && data.success && data.data && data.data.length > 0) {
+                allEventsData = data.data;
+                renderEventsToGrid(grid, allEventsData);
+            } else {
+                // DB is empty, use fallback
+                allEventsData = fallbackEvents;
+                renderEventsToGrid(grid, allEventsData);
+            }
+        } catch(err) {
+            // DB connection failed, use fallback
+            console.error(err);
+            allEventsData = fallbackEvents;
+            renderEventsToGrid(grid, allEventsData);
+        }
+    }
+
+    async function joinBackendEvent(eventId) {
+        const userEmail = localStorage.getItem('gfg_user_email');
+        if (!userEmail) { alert('Please login via Google in the navbar first!'); return; }
+        
+        try {
+            const res = await fetch('/api/events/join', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: userEmail, eventId })
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert('Successfully registered for this event! Check your dashboard.');
+            } else {
+                alert(data.message || 'Failed to register.');
+            }
+        } catch(err) {
+            alert('A network error occurred.');
+        }
+    }
+
+    loadEvents();
+
     document.getElementById('event-reg-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = document.getElementById('ev-submit-btn');
         const feedback = document.getElementById('ev-feedback');
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Registering Team...';
         btn.disabled = true;
+        
+        const payload = {
+            teamName: document.getElementById('ev-team-name').value,
+            teamCount: document.getElementById('ev-team-count').value,
+            memberName: document.getElementById('ev-name').value,
+            leaderEmail: document.getElementById('ev-email').value,
+            leaderPhone: document.getElementById('ev-phone').value,
+            event: currentEvent
+        };
+
         try {
-            const res = await fetch('http://localhost:3000/api/register', {
+            const res = await fetch('http://localhost:3000/api/register-event', {
                 method:'POST', headers:{'Content-Type':'application/json'},
-                body: JSON.stringify({
-                    fullName: document.getElementById('ev-name').value,
-                    collegeId: document.getElementById('ev-college-id').value,
-                    email: document.getElementById('ev-email').value,
-                    event: currentEvent
-                })
+                body: JSON.stringify(payload)
             });
             const result = await res.json();
             feedback.style.display = 'block';
             if (res.ok) {
                 feedback.style.color = '#2f8d46';
-                feedback.textContent = '✅ ' + result.message;
+                feedback.textContent = '✅ Team Registered Successfully!';
                 document.getElementById('event-reg-form').reset();
-                setTimeout(closeEvtModal, 2500);
+                setTimeout(closeEvtModal, 2000);
             } else {
                 feedback.style.color = '#ef4444';
-                feedback.textContent = result.message;
+                feedback.textContent = result.message || 'Registration failed.';
             }
-        } catch { feedback.style.display='block'; feedback.style.color='#ef4444'; feedback.textContent='Server offline. Run node server.js'; }
-        btn.innerHTML = 'Confirm Registration'; btn.disabled = false;
+        } catch { 
+            feedback.style.display='block'; 
+            feedback.style.color='#ef4444'; 
+            feedback.textContent='Server error. Team registration currently unavailable.'; 
+        }
+        btn.innerHTML = 'Complete Team Registration'; btn.disabled = false;
     });
     </script>
-    <!-- Dynamic Particles -->
+    <!-- Footer Script Cleanup -->
     <script src="js/floating-particles.js"></script>
 </body>
 </html>

@@ -8,10 +8,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         .learning-path-section {
             max-width: 1200px;
-            margin: 120px auto 60px;
+            margin: 100px auto 60px;
             padding: 0 20px;
         }
 
@@ -21,7 +22,7 @@
             border-radius: var(--radius-lg);
             padding: 3rem;
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
 
         .form-grid {
@@ -34,9 +35,10 @@
 
         .form-group label {
             display: block;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.6rem;
             color: var(--clr-text-muted);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
         .form-group select {
@@ -45,64 +47,81 @@
             background: var(--clr-bg-surface);
             border: 1px solid var(--clr-border);
             border-radius: var(--radius-md);
-            color: var(--clr-text);
+            color: var(--clr-text-main);
             outline: none;
+            font-family: var(--font-body);
+            transition: border-color 0.3s;
         }
 
+        .form-group select:focus { border-color: var(--clr-primary); }
+
+        .generator-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Roadmap */
         .roadmap-container {
             display: none;
             flex-direction: column;
-            gap: 2rem;
-            margin-top: 4rem;
+            gap: 1.5rem;
+            margin-top: 2rem;
         }
 
         .progress-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 2rem;
+            background: var(--clr-bg-card);
+            padding: 1.2rem 1.8rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--clr-border);
         }
 
         .progress-bar-wrapper {
             flex: 1;
-            height: 12px;
+            height: 10px;
             background: rgba(255,255,255,0.05);
             border-radius: 10px;
-            margin: 0 2rem;
+            margin: 0 1.5rem;
             overflow: hidden;
             border: 1px solid var(--clr-border);
         }
 
         .progress-fill {
             height: 100%;
-            background: var(--clr-primary);
+            background: linear-gradient(90deg, #2f8d46, #34d399);
             width: 0%;
             transition: width 0.5s ease;
+            border-radius: 10px;
         }
 
         .week-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
         }
 
         .week-card {
             background: var(--clr-bg-card);
             border: 1px solid var(--clr-border);
             border-radius: var(--radius-lg);
-            padding: 2rem;
+            padding: 1.8rem;
             position: relative;
-            transition: transform 0.3s, border-color 0.3s;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
         }
 
         .week-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--clr-primary);
+            transform: translateY(-4px);
+            border-color: rgba(47, 141, 70, 0.4);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
         }
 
         .week-card.completed {
             border-color: var(--clr-primary);
-            opacity: 0.8;
+            background: linear-gradient(135deg, var(--clr-bg-card), rgba(47, 141, 70, 0.05));
         }
 
         .week-card.completed::after {
@@ -111,50 +130,116 @@
             font-weight: 900;
             position: absolute;
             top: 1rem;
-            right: 1.5rem;
+            right: 1.2rem;
             color: var(--clr-primary);
-            font-size: 1.5rem;
+            font-size: 1.3rem;
         }
 
         .week-tag {
             display: inline-block;
-            padding: 4px 12px;
+            padding: 3px 12px;
             background: rgba(47, 141, 70, 0.15);
             color: var(--clr-primary);
             border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .week-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .week-card .desc { color: var(--clr-text-muted); font-size: 0.88rem; margin-bottom: 1rem; }
+
+        /* Resource links per topic */
+        .topic-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
             margin-bottom: 1rem;
         }
 
+        .topic-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 1px solid;
+        }
+
+        .topic-link.article {
+            background: rgba(47, 141, 70, 0.08);
+            border-color: rgba(47, 141, 70, 0.25);
+            color: #2f8d46;
+        }
+
+        .topic-link.video {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: rgba(239, 68, 68, 0.25);
+            color: #ef4444;
+        }
+
+        .topic-link.practice {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.25);
+            color: #3b82f6;
+        }
+
+        .topic-link:hover {
+            transform: translateY(-1px);
+            opacity: 0.85;
+        }
+
         .complete-btn {
-            margin-top: 1.5rem;
+            margin-top: 0.5rem;
             width: 100%;
+        }
+
+        .save-bar {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
         }
 
         @media (max-width: 768px) {
             .form-grid { grid-template-columns: 1fr; }
+            .week-cards { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body class="dark-theme">
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">
-                <i class="fa-solid fa-code"></i> GFG RIT
-            </a>
+            <a href="index.html" class="logo"><i class="fa-solid fa-code"></i> GFG RIT</a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="ai-mentor.html">AI Mentor</a></li>
                 <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="learning-path.html" class="active">Learning Path</a></li>
-                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Tools <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-path.html" class="active">Learning Path</a></li>
+                        <li><a href="profile-analyzer.html">GFG Analyzer</a></li>
+                    </ul>
+                </li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="resources.html">Resources</a></li>
-                <li><a href="community.html">Community</a></li>
-                <li><a href="blog.html">Blogs</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Community <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="community.html">Team Finder</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </li>
             </ul>
+            <div class="nav-auth"><a href="register.html" class="btn btn-primary small" style="text-decoration:none; white-space:nowrap;"><i class="fa-solid fa-user-plus"></i> Join Us</a></div>
+            <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
         </div>
     </nav>
 
@@ -162,8 +247,8 @@
         <div class="generator-card">
             <div class="badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Powered</div>
             <h1 style="margin: 1rem 0;">Smart <span class="highlight-text">Learning Path</span> Generator</h1>
-            <p style="color:var(--clr-text-muted); max-width: 600px; margin: 0 auto;">Enter your current level and goal to generate a personalized coding roadmap designed by GFG experts.</p>
-            
+            <p style="color:var(--clr-text-muted); max-width: 600px; margin: 0 auto;">Choose your skill level and goal to generate a personalized roadmap with curated resources from GeeksforGeeks.</p>
+
             <div class="form-grid">
                 <div class="form-group">
                     <label>Skill Level</label>
@@ -182,56 +267,146 @@
                     </select>
                 </div>
             </div>
-            
-            <button id="generate-btn" class="btn btn-primary">Generate Roadmap <i class="fa-solid fa-arrow-right"></i></button>
+
+            <div class="generator-actions">
+                <button id="generate-btn" class="btn btn-primary">Generate Roadmap <i class="fa-solid fa-route"></i></button>
+                <button id="continue-btn" class="btn btn-secondary" style="display:none;">
+                    <i class="fa-solid fa-play"></i> Continue Learning
+                </button>
+            </div>
         </div>
 
         <div id="roadmap-section" class="roadmap-container">
             <div class="progress-header">
-                <h3>Your Progress</h3>
+                <h3 style="margin:0;font-size:1rem;">📊 Your Progress</h3>
                 <div class="progress-bar-wrapper">
                     <div id="progress-fill" class="progress-fill"></div>
                 </div>
-                <span id="progress-text" style="font-weight:700; color:var(--clr-primary);">0%</span>
+                <span id="progress-text" style="font-weight:700; color:var(--clr-primary); min-width:40px; text-align:right;">0%</span>
             </div>
 
-            <div id="week-list" class="week-cards">
-                <!-- Weekly cards injected here -->
+            <div id="week-list" class="week-cards"></div>
+
+            <div class="save-bar">
+                <button id="save-roadmap-btn" class="btn btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Roadmap
+                </button>
             </div>
         </div>
     </main>
 
     <script>
         const generateBtn = document.getElementById('generate-btn');
+        const continueBtn = document.getElementById('continue-btn');
+        const saveBtn = document.getElementById('save-roadmap-btn');
         const roadmapSection = document.getElementById('roadmap-section');
         const weekList = document.getElementById('week-list');
         const progressFill = document.getElementById('progress-fill');
         const progressText = document.getElementById('progress-text');
 
         let currentRoadmap = [];
-        let userEmail = localStorage.getItem('gfg_user_email');
+        const userEmail = localStorage.getItem('gfg_user_email') || 'guest';
         let currentRoadmapKey = '';
 
-        // Simple login simulation
-        if (!userEmail) {
-            userEmail = prompt("Please enter your email to save your progress:");
-            if (userEmail) localStorage.setItem('gfg_user_email', userEmail);
+        // Check for saved roadmap
+        const savedKey = localStorage.getItem('gfg_saved_roadmap_key');
+        if (savedKey) {
+            continueBtn.style.display = 'inline-flex';
         }
 
+        // ── Roadmap Data with Resources ──
         const roadmaps = {
             "Placement-Beginner": [
-                { title: "Basics of Programming", desc: "Syntax, Variables, Basic I/O, and Data Types in C++/Java." },
-                { title: "Control Flow", desc: "Loops, Conditions, and logic building exercises." },
-                { title: "Arrays & Strings", desc: "Mastering fundamental linear structures." },
-                { title: "Recursion & Backtracking", desc: "Understanding functional calls and state space search." },
-                { title: "Linked Lists & Stacks", desc: "Implementation and common interview problems." }
+                { title: "Basics of Programming", desc: "Syntax, Variables, Basic I/O, and Data Types in C++/Java.",
+                  article: "https://www.geeksforgeeks.org/introduction-to-programming-languages/",
+                  video: "https://www.youtube.com/watch?v=8hly31xKli0",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Programming%20Concepts" },
+                { title: "Control Flow", desc: "Loops, Conditions, and logic building exercises.",
+                  article: "https://www.geeksforgeeks.org/decision-making-c-cpp/",
+                  video: "https://www.youtube.com/watch?v=HRpC_7t9-Wc",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Control%20Flow" },
+                { title: "Arrays & Strings", desc: "Mastering fundamental linear structures: sliding window, two pointers.",
+                  article: "https://www.geeksforgeeks.org/array-data-structure/",
+                  video: "https://www.youtube.com/watch?v=n60Dt5S3_es",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Arrays" },
+                { title: "Recursion & Backtracking", desc: "Understanding functional calls and state-space search.",
+                  article: "https://www.geeksforgeeks.org/introduction-to-recursion-data-structure-and-algorithm-tutorials/",
+                  video: "https://www.youtube.com/watch?v=kHi1DUhp9kM",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Recursion" },
+                { title: "Linked Lists & Stacks", desc: "Implementation techniques and common interview patterns.",
+                  article: "https://www.geeksforgeeks.org/data-structures/linked-list/",
+                  video: "https://www.youtube.com/watch?v=R9PTBwOzceo",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Linked%20List" },
+                { title: "Trees & Binary Search Trees", desc: "Traversals, BST operations, and balanced trees.",
+                  article: "https://www.geeksforgeeks.org/binary-tree-data-structure/",
+                  video: "https://www.youtube.com/watch?v=fAAZixBzIAI",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Tree" }
+            ],
+            "Placement-Intermediate": [
+                { title: "Sorting & Searching", desc: "QuickSort, MergeSort, Binary Search patterns.",
+                  article: "https://www.geeksforgeeks.org/sorting-algorithms/",
+                  video: "https://www.youtube.com/watch?v=pkkFqlG0Hds",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Sorting" },
+                { title: "Dynamic Programming", desc: "Memoization, tabulation, and 30+ classic DP problems.",
+                  article: "https://www.geeksforgeeks.org/dynamic-programming/",
+                  video: "https://www.youtube.com/watch?v=oBt53YbR9Kk",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Dynamic%20Programming" },
+                { title: "Graphs – BFS & DFS", desc: "Graph representation, traversals, and shortest paths.",
+                  article: "https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/",
+                  video: "https://www.youtube.com/watch?v=tWVWeAqZ0WU",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Graph" },
+                { title: "Greedy Algorithms", desc: "Activity selection, Huffman coding, interval scheduling.",
+                  article: "https://www.geeksforgeeks.org/greedy-algorithms/",
+                  video: "https://www.youtube.com/watch?v=bC7o8P_Ste4",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Greedy" },
+                { title: "System Design Basics", desc: "Load balancing, caching, database scaling fundamentals.",
+                  article: "https://www.geeksforgeeks.org/system-design-tutorial/",
+                  video: "https://www.youtube.com/watch?v=FSR1s2b-l_I",
+                  practice: "https://www.geeksforgeeks.org/most-commonly-asked-system-design-interview-problems-questions/" }
             ],
             "Web Dev-Beginner": [
-                { title: "HTML/CSS Fundamentals", desc: "Building semantic layouts and responsive design." },
-                { title: "JavaScript Basics", desc: "DOM manipulation, events, and essential JS syntax." },
-                { title: "Modern CSS & Flexbox", desc: "Advanced styling techniques and layout systems." },
-                { title: "Frontend Frameworks", desc: "Intro to React/Vue and component-based thinking." },
-                { title: "Node.js Basics", desc: "Server-side JavaScript and RESTful APIs." }
+                { title: "HTML/CSS Fundamentals", desc: "Building semantic layouts and responsive design.",
+                  article: "https://www.geeksforgeeks.org/html-tutorial/",
+                  video: "https://www.youtube.com/watch?v=UB1O30fR-EE",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=HTML" },
+                { title: "JavaScript Basics", desc: "DOM manipulation, events, and ES6+ syntax.",
+                  article: "https://www.geeksforgeeks.org/javascript/",
+                  video: "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=JavaScript" },
+                { title: "Modern CSS & Flexbox/Grid", desc: "Advanced styling, animations, and layout systems.",
+                  article: "https://www.geeksforgeeks.org/css-flexbox/",
+                  video: "https://www.youtube.com/watch?v=JJSoEo8JSnc",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=CSS" },
+                { title: "React.js Fundamentals", desc: "Components, state, props, hooks, and routing.",
+                  article: "https://www.geeksforgeeks.org/react-tutorial/",
+                  video: "https://www.youtube.com/watch?v=bMknfKXIFA8",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=React" },
+                { title: "Node.js & Express", desc: "Server-side JavaScript, REST APIs, middleware.",
+                  article: "https://www.geeksforgeeks.org/nodejs/",
+                  video: "https://www.youtube.com/watch?v=Oe421EPjeBE",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=NodeJS" }
+            ],
+            "Competitive Programming-Beginner": [
+                { title: "C++ STL Mastery", desc: "Vectors, maps, sets, priority queues — all STL tools.",
+                  article: "https://www.geeksforgeeks.org/the-c-standard-template-library-stl/",
+                  video: "https://www.youtube.com/watch?v=RRVYpIET_RU",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=STL" },
+                { title: "Number Theory", desc: "Sieve, modular arithmetic, GCD, prime factorization.",
+                  article: "https://www.geeksforgeeks.org/number-theory-competitive-programming/",
+                  video: "https://www.youtube.com/watch?v=1xNbjMdbjug",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Mathematical" },
+                { title: "Binary Search Techniques", desc: "Search on answer, rotated arrays, and custom conditions.",
+                  article: "https://www.geeksforgeeks.org/binary-search/",
+                  video: "https://www.youtube.com/watch?v=GU7DpgHINWQ",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Binary%20Search" },
+                { title: "Graph Algorithms", desc: "Dijkstra, Kruskal's, DFS trees, bridges, articulation points.",
+                  article: "https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/",
+                  video: "https://www.youtube.com/watch?v=tWVWeAqZ0WU",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Graph" },
+                { title: "Segment Trees & BIT", desc: "Range queries, lazy propagation, Fenwick trees.",
+                  article: "https://www.geeksforgeeks.org/segment-tree-data-structure/",
+                  video: "https://www.youtube.com/watch?v=ZBHKZF5w4YU",
+                  practice: "https://www.geeksforgeeks.org/explore?page=1&category=Segment%20Tree" }
             ]
         };
 
@@ -239,47 +414,93 @@
             const level = document.getElementById('skill-level').value;
             const goal = document.getElementById('goal').value;
             currentRoadmapKey = `${goal}-${level}`;
-            
+
             const data = roadmaps[currentRoadmapKey] || roadmaps["Placement-Beginner"];
-            
-            // Fetch progress from MongoDB
+
+            // Fetch progress from server
             let completedWeeks = [];
-            if (userEmail) {
-                try {
-                    const response = await fetch(`/api/user-progress/${userEmail}/${currentRoadmapKey}`);
-                    const result = await response.json();
-                    if (result.success) {
-                        completedWeeks = result.data.completedWeeks;
-                    }
-                } catch (error) {
-                    console.error("Failed to fetch progress:", error);
-                }
+            try {
+                const response = await fetch(`/api/user-progress/${userEmail}/${currentRoadmapKey}`);
+                const result = await response.json();
+                if (result.success) completedWeeks = result.data.completedWeeks || [];
+            } catch (e) {
+                // Try localStorage fallback
+                const local = JSON.parse(localStorage.getItem(`gfg_progress_${currentRoadmapKey}`) || '[]');
+                completedWeeks = local;
             }
 
             renderRoadmap(data, completedWeeks);
         });
 
+        // Continue Learning
+        continueBtn.addEventListener('click', async () => {
+            currentRoadmapKey = savedKey;
+            const parts = savedKey.split('-');
+            const data = roadmaps[savedKey] || roadmaps["Placement-Beginner"];
+
+            let completedWeeks = [];
+            try {
+                const response = await fetch(`/api/user-progress/${userEmail}/${currentRoadmapKey}`);
+                const result = await response.json();
+                if (result.success) completedWeeks = result.data.completedWeeks || [];
+            } catch (e) {
+                completedWeeks = JSON.parse(localStorage.getItem(`gfg_progress_${currentRoadmapKey}`) || '[]');
+            }
+
+            renderRoadmap(data, completedWeeks);
+        });
+
+        // Save Roadmap
+        saveBtn.addEventListener('click', () => {
+            localStorage.setItem('gfg_saved_roadmap_key', currentRoadmapKey);
+            const completed = getCompletedWeeks();
+            localStorage.setItem(`gfg_progress_${currentRoadmapKey}`, JSON.stringify(completed));
+            continueBtn.style.display = 'inline-flex';
+
+            saveBtn.innerHTML = '<i class="fa-solid fa-check"></i> Saved!';
+            saveBtn.style.background = '#1a6b30';
+            setTimeout(() => {
+                saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Roadmap';
+                saveBtn.style.background = '';
+            }, 2000);
+        });
+
+        function getCompletedWeeks() {
+            return Array.from(document.querySelectorAll('.week-card.completed'))
+                        .map(c => parseInt(c.id.replace('week-', '')));
+        }
+
         function renderRoadmap(data, completedWeeks = []) {
             currentRoadmap = data;
             roadmapSection.style.display = 'flex';
             weekList.innerHTML = '';
-            
+
             data.forEach((item, index) => {
                 const card = document.createElement('div');
                 card.className = 'week-card';
                 if (completedWeeks.includes(index)) card.classList.add('completed');
                 card.id = `week-${index}`;
-                
+
                 const isComp = card.classList.contains('completed');
-                
+
                 card.innerHTML = `
                     <div class="week-tag">Week ${index + 1}</div>
-                    <h3 style="margin-bottom:0.5rem;">${item.title}</h3>
-                    <p style="color:var(--clr-text-muted); font-size:0.9rem;">${item.desc}</p>
+                    <h3>${item.title}</h3>
+                    <p class="desc">${item.desc}</p>
+                    <div class="topic-links">
+                        <a href="${item.article}" target="_blank" class="topic-link article">
+                            <i class="fa-solid fa-book"></i> Read Article
+                        </a>
+                        <a href="${item.video}" target="_blank" class="topic-link video">
+                            <i class="fa-brands fa-youtube"></i> Watch Video
+                        </a>
+                        <a href="${item.practice}" target="_blank" class="topic-link practice">
+                            <i class="fa-solid fa-code"></i> Practice
+                        </a>
+                    </div>
                     <button class="btn ${isComp ? 'btn-primary' : 'btn-outline'} small complete-btn" onclick="toggleComplete(${index})">
                         ${isComp ? '<i class="fa-solid fa-check"></i> Completed' : 'Mark as Completed'}
-                    </button>
-                `;
+                    </button>`;
                 weekList.appendChild(card);
             });
             updateProgress();
@@ -289,8 +510,8 @@
         async function toggleComplete(index) {
             const card = document.getElementById(`week-${index}`);
             card.classList.toggle('completed');
-            
-            const btn = card.querySelector('button');
+
+            const btn = card.querySelector('.complete-btn');
             if (card.classList.contains('completed')) {
                 btn.innerHTML = '<i class="fa-solid fa-check"></i> Completed';
                 btn.classList.replace('btn-outline', 'btn-primary');
@@ -300,20 +521,18 @@
             }
             updateProgress();
 
-            // Save to MongoDB
-            if (userEmail && currentRoadmapKey) {
-                const completed = Array.from(document.querySelectorAll('.week-card.completed'))
-                                     .map(c => parseInt(c.id.replace('week-', '')));
-                
+            // Save to server + localStorage
+            const completed = getCompletedWeeks();
+            localStorage.setItem(`gfg_progress_${currentRoadmapKey}`, JSON.stringify(completed));
+
+            if (userEmail !== 'guest' && currentRoadmapKey) {
                 try {
                     await fetch('/api/user-progress', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ email: userEmail, roadmapKey: currentRoadmapKey, completedWeeks: completed })
                     });
-                } catch (error) {
-                    console.error("Failed to save progress:", error);
-                }
+                } catch (e) { /* Silently fail */ }
             }
         }
 
@@ -321,12 +540,17 @@
             const total = currentRoadmap.length;
             const completed = document.querySelectorAll('.week-card.completed').length;
             const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
-            
             progressFill.style.width = `${percentage}%`;
             progressText.textContent = `${percentage}%`;
         }
     </script>
-    <!-- Dynamic Particles -->
-    <script src="js/floating-particles.js"></script>
+    <footer style="margin-top: 3rem; padding-bottom: 2rem;">
+        <p style="text-align: center; color: var(--clr-text-muted);">© 2026 GeeksforGeeks Campus Club RIT. All rights reserved. &nbsp;|&nbsp;
+            <a href="contact.html">Contact Us</a> &nbsp;|&nbsp;
+            <a href="admin.html" style="color:var(--clr-primary); font-weight:bold;">Admin Portal</a>
+        </p>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="js/gamification.js"></script>
 </body>
 </html>

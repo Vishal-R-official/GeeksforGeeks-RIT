@@ -8,19 +8,63 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         .dashboard-section {
-            max-width: 1200px;
-            margin: 100px auto 60px;
+            max-width: 1300px;
+            margin: 90px auto 60px;
             padding: 0 20px;
         }
 
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .dash-header-left h1 { margin-bottom: 0.3rem; }
+        .dash-header-left p { color: var(--clr-text-muted); margin: 0; }
+
+        .dash-header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .rank-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, rgba(47, 141, 70, 0.15), rgba(47, 141, 70, 0.05));
+            border: 1px solid rgba(47, 141, 70, 0.3);
+            border-radius: 30px;
+            font-weight: 600;
+            color: var(--clr-primary);
+        }
+
+        .rank-badge i { font-size: 1.2rem; }
+
+        .level-badge {
+            padding: 6px 14px;
+            background: rgba(47, 141, 70, 0.1);
+            border: 1px solid rgba(47, 141, 70, 0.2);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--clr-primary);
+        }
+
+        /* Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 1.5rem;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
 
         .stat-card-premium {
@@ -31,61 +75,61 @@
             display: flex;
             align-items: center;
             gap: 1.2rem;
-            transition: transform 0.3s;
+            transition: all 0.3s ease;
         }
 
         .stat-card-premium:hover {
-            transform: translateY(-5px);
-            border-color: var(--clr-primary);
+            transform: translateY(-4px);
+            border-color: rgba(47, 141, 70, 0.4);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
         }
 
         .stat-icon {
             width: 50px;
             height: 50px;
             border-radius: 12px;
-            background: rgba(47, 141, 70, 0.1);
-            color: var(--clr-primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
+            flex-shrink: 0;
         }
 
-        .stat-info h3 {
-            font-size: 1.5rem;
-            margin: 0;
-            color: var(--clr-text-heading);
-        }
+        .stat-icon.green { background: rgba(47, 141, 70, 0.12); color: #2f8d46; }
+        .stat-icon.blue { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
+        .stat-icon.amber { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+        .stat-icon.purple { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; }
 
-        .stat-info p {
-            font-size: 0.85rem;
-            color: var(--clr-text-muted);
-            margin: 0;
-        }
+        .stat-info h3 { font-size: 1.6rem; margin: 0; }
+        .stat-info p { font-size: 0.82rem; color: var(--clr-text-muted); margin: 0; }
 
+        /* Charts */
         .charts-grid {
             display: grid;
             grid-template-columns: 1.5fr 1fr;
-            gap: 2rem;
-            margin-bottom: 2rem;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
         }
 
         .chart-card {
             background: var(--clr-bg-card);
             border: 1px solid var(--clr-border);
             border-radius: var(--radius-lg);
-            padding: 2rem;
+            padding: 1.8rem;
         }
 
         .chart-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
         }
 
+        .chart-header h3 { margin: 0; font-size: 1.1rem; }
+
+        /* Streak Card */
         .streak-card {
-            background: linear-gradient(135deg, var(--clr-primary), #1a5c2d);
+            background: linear-gradient(135deg, var(--clr-primary), #0f4d22);
             border-radius: var(--radius-lg);
             padding: 2rem;
             color: white;
@@ -96,86 +140,229 @@
             align-items: center;
         }
 
+        .streak-emoji { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
         .streak-count {
-            font-size: 4rem;
+            font-size: 3.5rem;
             font-weight: 800;
             line-height: 1;
-            margin: 1rem 0;
+            margin: 0.5rem 0;
+        }
+
+        .streak-label { font-size: 0.9rem; opacity: 0.9; }
+
+        .level-bar {
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        .level-bar-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            margin-bottom: 0.4rem;
+            opacity: 0.9;
+        }
+
+        .level-bar-track {
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .level-bar-fill {
+            height: 100%;
+            background: white;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        /* Bottom section: badges + activity + events */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Badges */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .badge-card {
+            text-align: center;
+            padding: 1.2rem 0.8rem;
+            background: var(--clr-bg-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--clr-border);
+            transition: all 0.3s;
+        }
+
+        .badge-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(47, 141, 70, 0.3);
+        }
+
+        .badge-card.locked { opacity: 0.4; filter: grayscale(1); }
+
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .badge-name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--clr-text-heading);
+        }
+
+        .badge-card.locked .badge-name { color: var(--clr-text-muted); }
+
+        /* Activity Feed */
+        .activity-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            background: var(--clr-bg-surface);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--clr-border);
+        }
+
+        .activity-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .activity-dot.green { background: #2f8d46; }
+        .activity-dot.blue { background: #3b82f6; }
+        .activity-dot.amber { background: #f59e0b; }
+        .activity-dot.red { background: #ef4444; }
+
+        .activity-text {
+            flex: 1;
+            font-size: 0.85rem;
+            color: var(--clr-text-main);
+        }
+
+        .activity-time {
+            font-size: 0.72rem;
+            color: var(--clr-text-muted);
+            white-space: nowrap;
         }
 
         @media (max-width: 1024px) {
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .charts-grid { grid-template-columns: 1fr; }
+            .bottom-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 600px) {
             .stats-grid { grid-template-columns: 1fr; }
+            .badges-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
 <body class="dark-theme">
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">
-                <i class="fa-solid fa-code"></i> GFG RIT
-            </a>
+            <a href="index.html" class="logo"><i class="fa-solid fa-code"></i> GFG RIT</a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="ai-mentor.html">AI Mentor</a></li>
                 <li><a href="dashboard.html" class="active">Dashboard</a></li>
-                <li><a href="learning-path.html">Learning Path</a></li>
-                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Tools <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-path.html">Learning Path</a></li>
+                        <li><a href="profile-analyzer.html">GFG Analyzer</a></li>
+                    </ul>
+                </li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="resources.html">Resources</a></li>
-                <li><a href="community.html">Community</a></li>
-                <li><a href="blog.html">Blogs</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Community <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="community.html">Team Finder</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </li>
             </ul>
+            <div class="nav-auth"><a href="register.html" class="btn btn-primary small" style="text-decoration:none; white-space:nowrap;"><i class="fa-solid fa-user-plus"></i> Join Us</a></div>
+            <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
         </div>
     </nav>
 
     <main class="dashboard-section">
-        <header style="margin-bottom: 2.5rem;">
-            <h1>Welcome Back, <span class="highlight-text">Geek!</span></h1>
-            <p style="color:var(--clr-text-muted);">Track your progress and climb the leaderboard.</p>
-        </header>
+        <div class="dash-header">
+            <div class="dash-header-left">
+                <h1>Welcome Back, <span class="highlight-text">Geek!</span></h1>
+                <p>Track your progress, earn badges, and climb the leaderboard.</p>
+            </div>
+            <div class="dash-header-right">
+                <span class="level-badge" id="level-badge">🌱 Beginner</span>
+                <div class="rank-badge">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span id="rank-display">#42</span>
+                </div>
+            </div>
+        </div>
 
+        <!-- Stats Cards -->
         <div class="stats-grid">
             <div class="stat-card-premium">
-                <div class="stat-icon"><i class="fa-solid fa-check-double"></i></div>
+                <div class="stat-icon green"><i class="fa-solid fa-check-double"></i></div>
                 <div class="stat-info">
                     <h3 id="solved-count">124</h3>
                     <p>Problems Solved</p>
                 </div>
             </div>
             <div class="stat-card-premium">
-                <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                <div class="stat-icon blue"><i class="fa-solid fa-calendar-check"></i></div>
                 <div class="stat-info">
                     <h3 id="events-count">12</h3>
                     <p>Events Attended</p>
                 </div>
             </div>
             <div class="stat-card-premium">
-                <div class="stat-icon"><i class="fa-solid fa-coins"></i></div>
+                <div class="stat-icon amber"><i class="fa-solid fa-coins"></i></div>
                 <div class="stat-info">
-                    <h3 id="points-count">2450</h3>
+                    <h3 id="points-count">0</h3>
                     <p>Points Earned</p>
                 </div>
             </div>
             <div class="stat-card-premium">
-                <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="stat-icon purple"><i class="fa-solid fa-fire"></i></div>
                 <div class="stat-info">
-                    <h3 id="rank-count">#42</h3>
-                    <p>Current Rank</p>
+                    <h3 id="streak-count-small">7</h3>
+                    <p>Day Streak 🔥</p>
                 </div>
             </div>
         </div>
 
+        <!-- Charts Row -->
         <div class="charts-grid">
             <div class="chart-card">
                 <div class="chart-header">
-                    <h3>Weekly Progress</h3>
-                    <select class="btn btn-outline small" style="padding: 2px 10px;">
+                    <h3>📈 Weekly Progress</h3>
+                    <select id="chart-range" style="background:var(--clr-bg-surface);border:1px solid var(--clr-border);color:var(--clr-text-main);padding:4px 10px;border-radius:6px;font-size:0.8rem;">
                         <option>Last 7 Days</option>
                         <option>Last 30 Days</option>
                     </select>
@@ -183,123 +370,225 @@
                 <canvas id="weeklyProgressChart"></canvas>
             </div>
             <div class="streak-card">
-                <h3>Current Streak</h3>
+                <div class="streak-emoji">🔥</div>
+                <h3 style="margin:0;font-size:0.9rem;opacity:0.9;">Current Streak</h3>
                 <div class="streak-count" id="streak-counter">07</div>
-                <p>Days in a row! Keep going.</p>
-                <div style="margin-top: 2rem; width: 100%;">
-                    <div style="display:flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.5rem;">
-                        <span>Level: Intermediate</span>
-                        <span>75% to Advanced</span>
+                <p class="streak-label">Days in a row! Keep it up.</p>
+                <div class="level-bar">
+                    <div class="level-bar-labels">
+                        <span id="current-level-label">Intermediate</span>
+                        <span id="level-progress-pct">75%</span>
                     </div>
-                    <div style="height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden;">
-                        <div style="width: 75%; height: 100%; background: white;"></div>
+                    <div class="level-bar-track">
+                        <div class="level-bar-fill" id="level-fill" style="width: 75%;"></div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- Second Charts Row -->
         <div class="charts-grid" style="grid-template-columns: 1fr 1fr;">
             <div class="chart-card">
-                <h3>Topic-wise Mastery</h3>
+                <h3 style="margin-bottom:1rem;">📊 Topic-wise Mastery</h3>
                 <canvas id="topicMasteryChart"></canvas>
             </div>
             <div class="chart-card">
-                <h3>Difficulty Split</h3>
+                <h3 style="margin-bottom:1rem;">🎯 Difficulty Split</h3>
                 <canvas id="difficultyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Bottom: Badges + Activity -->
+        <div class="bottom-grid">
+            <div class="chart-card">
+                <h3 style="margin-bottom:0;">🏆 Badges</h3>
+                <p style="color:var(--clr-text-muted);font-size:0.82rem;">Earn badges by completing challenges</p>
+                <div class="badges-grid" id="badges-grid">
+                    <!-- Badges injected by JS -->
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3 style="margin-bottom:0;">📋 Recent Activity</h3>
+                <p style="color:var(--clr-text-muted);font-size:0.82rem;">Your latest actions and achievements</p>
+                <div class="activity-feed" id="activity-feed">
+                    <!-- Activity items injected by JS -->
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3 style="margin-bottom:0;">🗓️ My Registered Events</h3>
+                <p style="color:var(--clr-text-muted);font-size:0.82rem;">Events you have joined</p>
+                <div class="activity-feed" id="my-events-feed">
+                    <!-- Events injected by JS asynchronously -->
+                </div>
             </div>
         </div>
     </main>
 
     <script>
-        // Set Chart defaults for dark theme
-        Chart.defaults.color = '#a0aec0';
-        Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+        Chart.defaults.color = '#8b949e';
+        Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.06)';
 
-        let userEmail = localStorage.getItem('gfg_user_email');
-        if (!userEmail) {
-            userEmail = prompt("Please enter your email to load your dashboard:");
-            if (userEmail) localStorage.setItem('gfg_user_email', userEmail);
-        }
+        const userEmail = localStorage.getItem('gfg_user_email') || 'guest';
 
-        async function loadDashboardData() {
-            if (!userEmail) return;
+        // ── Badge Definitions ──
+        const allBadges = [
+            { name: 'DSA Starter', icon: '🌱', desc: 'Solved 10 problems' },
+            { name: 'Problem Solver', icon: '🧩', desc: 'Solved 50 problems' },
+            { name: 'Contest Warrior', icon: '⚔️', desc: 'Participated in 3 contests' },
+            { name: 'Event Champion', icon: '🏅', desc: 'Attended 5+ events' },
+            { name: 'Streak Master', icon: '🔥', desc: '7-day coding streak' },
+            { name: 'Mentor', icon: '🎓', desc: 'Helped 10+ peers' },
+        ];
 
+        const earnedBadges = JSON.parse(localStorage.getItem('gfg_badges')) || ['DSA Starter', 'Streak Master'];
+        const badgesGrid = document.getElementById('badges-grid');
+        allBadges.forEach(b => {
+            const earned = earnedBadges.includes(b.name);
+            badgesGrid.innerHTML += `
+                <div class="badge-card ${earned ? '' : 'locked'}" title="${b.desc}">
+                    <span class="badge-icon">${earned ? b.icon : '🔒'}</span>
+                    <span class="badge-name">${b.name}</span>
+                </div>`;
+        });
+
+        // ── Activity Feed ──
+        const activities = [
+            { text: 'Solved "Two Sum" — Easy', dot: 'green', time: '2 min ago' },
+            { text: 'Earned +20 points for coding', dot: 'amber', time: '15 min ago' },
+            { text: 'Attended DSA Sprint #4', dot: 'blue', time: '1 hour ago' },
+            { text: 'Completed Week 3 of Roadmap', dot: 'green', time: '3 hours ago' },
+            { text: 'Solved "LRU Cache" — Hard', dot: 'red', time: 'Yesterday' },
+            { text: 'Earned "Streak Master" badge 🔥', dot: 'amber', time: 'Yesterday' },
+            { text: 'Joined CodeRIT 2.0 team', dot: 'blue', time: '2 days ago' },
+        ];
+
+        // Populate Activities
+        const feed = document.getElementById('activity-feed');
+        activities.forEach(a => {
+            feed.innerHTML += `
+                <div class="activity-item">
+                    <div class="activity-dot" style="background:var(--clr-${a.dot})"></div>
+                    <div style="flex:1;">
+                        <span style="font-size:0.88rem;color:var(--clr-text-main);">${a.text}</span>
+                        <div style="font-size:0.75rem;color:var(--clr-text-muted);margin-top:2px;">${a.time}</div>
+                    </div>
+                </div>`;
+        });
+
+        // ── Fetch Registered Events ──
+        const fallbackMyEvents = [
+            { title: 'Global Hackathon 2026', date: new Date(Date.now() + 5*86400000).toISOString(), link: '#' },
+            { title: 'Data Structures Sprint', date: new Date(Date.now() + 12*86400000).toISOString(), link: '#' }
+        ];
+
+        async function fetchMyEvents() {
+            const eventsFeed = document.getElementById('my-events-feed');
+            if (!userEmail || userEmail === 'guest') {
+                eventsFeed.innerHTML = '<div style="color:var(--clr-text-muted);font-size:0.88rem;text-align:center;padding:1rem;">Please log in to see events.</div>';
+                return;
+            }
+            eventsFeed.innerHTML = '<div style="color:var(--clr-text-muted);font-size:0.88rem;text-align:center;padding:1rem;"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</div>';
+            
+            let dataEvents = fallbackMyEvents; // Default to fallback
             try {
-                // Fetch latest analysis
-                const response = await fetch(`/api/latest-analysis/${userEmail}`);
-                const result = await response.json();
-
-                if (result.success && result.data) {
-                    const data = result.data;
-                    document.getElementById('solved-count').textContent = data.stats.total;
-                    document.getElementById('rank-count').textContent = '#' + data.stats.rank;
-
-                    // Update charts with real data if possible, or just keep mock but update some values
-                    updateDifficultyChart(data.stats);
-                    updateTopicChart(data.strengths, data.weaknesses);
+                const res = await fetch(`/api/user/events?email=${encodeURIComponent(userEmail)}`);
+                const data = await res.json();
+                if (res.ok && data.success && data.data && data.data.length > 0) {
+                    dataEvents = data.data; 
                 }
+            } catch (err) {
+                console.warn('Using fallback UI dashboard events', err);
+            }
 
-                // Fetch Gamification data (from localStorage for now as per current system)
-                const points = localStorage.getItem('gfg_points') || 0;
-                document.getElementById('points-count').textContent = points;
-                
-                // Fetch events count from registrations
-                const eventRes = await fetch('/api/activity/registrations');
-                const eventData = await eventRes.json();
-                if (eventData.success) {
-                    // Filter registrations by this user's email if we had it in registration
-                    // For now, just showing total as a placeholder or matching email if available
-                    document.getElementById('events-count').textContent = eventData.total;
-                }
-
-            } catch (error) {
-                console.error("Dashboard load failed:", error);
+            if (dataEvents.length > 0) {
+                eventsFeed.innerHTML = dataEvents.map(ev => `
+                    <div class="activity-item" style="justify-content:space-between;">
+                        <div>
+                            <span style="font-size:0.88rem;color:var(--clr-text-main);font-weight:600;">${ev.title}</span>
+                            <div style="font-size:0.75rem;color:var(--clr-text-muted);margin-top:2px;">${new Date(ev.date).toLocaleDateString()}</div>
+                        </div>
+                        <a href="${ev.link}" target="_blank" class="btn btn-primary small" style="padding:0.3rem 0.6rem;font-size:0.75rem;">View</a>
+                    </div>
+                `).join('');
+            } else {
+                eventsFeed.innerHTML = '<div style="color:var(--clr-text-muted);font-size:0.88rem;text-align:center;padding:1rem;">No registered events yet.</div>';
             }
         }
-
-        function updateDifficultyChart(stats) {
-            const diffCtx = document.getElementById('difficultyChart').getContext('2d');
-            new Chart(diffCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Easy', 'Medium', 'Hard'],
-                    datasets: [{
-                        data: [stats.easy, stats.medium, stats.hard],
-                        backgroundColor: ['#2f8d46', '#f59e0b', '#ef4444'],
-                        borderWidth: 0,
-                        hoverOffset: 10
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'right' } }
+        // ── Time-to-Time Notifications for Upcoming Events ──
+        async function checkEventNotifications() {
+            if (!userEmail || userEmail === 'guest') return;
+            
+            let dataEvents = fallbackMyEvents;
+            try {
+                const res = await fetch(`/api/user/events?email=${encodeURIComponent(userEmail)}`);
+                const data = await res.json();
+                if (res.ok && data.success && data.data && data.data.length > 0) {
+                    dataEvents = data.data;
                 }
-            });
-        }
-
-        function updateTopicChart(strengths, weaknesses) {
-            const topicCtx = document.getElementById('topicMasteryChart').getContext('2d');
-            new Chart(topicCtx, {
-                type: 'bar',
-                data: {
-                    labels: [...strengths, ...weaknesses],
-                    datasets: [{
-                        label: 'Mastery Level',
-                        data: strengths.map(() => 80).concat(weaknesses.map(() => 30)),
-                        backgroundColor: strengths.map(() => '#2f8d46').concat(weaknesses.map(() => '#ef4444')),
-                        borderRadius: 5
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true, max: 100 } }
+            } catch (error) { 
+                // Ignore silent failure
+            }
+            
+            if (dataEvents.length > 0) {
+                const now = new Date();
+                const upcoming = dataEvents
+                    .map(ev => ({ ...ev, timeDiff: new Date(ev.date) - now }))
+                    .filter(ev => ev.timeDiff > 0)
+                    .sort((a,b) => a.timeDiff - b.timeDiff);
+                
+                if (upcoming.length > 0) {
+                    const nextEvent = upcoming[0];
+                    const hoursLeft = Math.floor(nextEvent.timeDiff / (1000 * 60 * 60));
+                    let timeStr = `${hoursLeft} hours`;
+                    if (hoursLeft > 24) timeStr = `${Math.floor(hoursLeft/24)} days`;
+                    
+                    const toast = document.createElement('div');
+                    toast.style.cssText = `
+                        position: fixed; bottom: 20px; right: 20px;
+                        background: var(--clr-bg-card); border: 1px solid var(--clr-primary);
+                        padding: 1rem 1.5rem; border-radius: var(--radius-md);
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 9999;
+                        color: #fff; font-family: var(--font-body); display: flex;
+                        align-items: center; gap: 1rem; transform: translateY(100px);
+                        opacity: 0; transition: all 0.5s ease;
+                    `;
+                    toast.innerHTML = `
+                        <i class="fa-solid fa-bell" style="color:var(--clr-primary); font-size:1.5rem;"></i>
+                        <div>
+                            <strong style="display:block;margin-bottom:0.2rem;">Upcoming Registered Event!</strong>
+                            <span style="font-size:0.9rem;color:var(--clr-text-muted);">${nextEvent.title} is starting in ${timeStr}.</span>
+                        </div>
+                        <i class="fa-solid fa-xmark" style="cursor:pointer;color:#888;margin-left:0.5rem;" onclick="this.parentElement.remove()"></i>
+                    `;
+                    document.body.appendChild(toast);
+                    
+                    setTimeout(() => { toast.style.transform = 'translateY(0)'; toast.style.opacity = '1'; }, 1000);
+                    setTimeout(() => { toast.style.transform = 'translateY(100px)'; toast.style.opacity = '0'; setTimeout(()=>toast.remove(), 500); }, 8000);
                 }
-            });
+            }
         }
+        
+        // Check notifications on load and every hour
+        setTimeout(checkEventNotifications, 3000); // 3 seconds after page load
+        setInterval(checkEventNotifications, 3600000); // Every 1 hour
+    
+        // ── Level & Points from Gamification ──
+        const points = parseInt(localStorage.getItem('gfg_points')) || 0;
+        const level = localStorage.getItem('gfg_level') || 'Beginner';
+        document.getElementById('points-count').textContent = points;
 
-        // Initialize Charts with default mock if no data
+        const levelEmojis = { 'Beginner': '🌱', 'Intermediate': '🌿', 'Advanced': '🌳', 'Pro': '⭐' };
+        document.getElementById('level-badge').textContent = `${levelEmojis[level] || '🌱'} ${level}`;
+        document.getElementById('current-level-label').textContent = level;
+
+        const levelThresholds = { 'Beginner': { min: 0, max: 500 }, 'Intermediate': { min: 500, max: 1000 }, 'Advanced': { min: 1000, max: 2000 }, 'Pro': { min: 2000, max: 5000 } };
+        const t = levelThresholds[level] || levelThresholds['Beginner'];
+        const pct = Math.min(100, Math.round(((points - t.min) / (t.max - t.min)) * 100));
+        document.getElementById('level-progress-pct').textContent = pct + '%';
+        document.getElementById('level-fill').style.width = pct + '%';
+
+        // ── Charts ──
+        // Weekly Progress
         const weeklyCtx = document.getElementById('weeklyProgressChart').getContext('2d');
         new Chart(weeklyCtx, {
             type: 'line',
@@ -309,23 +598,96 @@
                     label: 'Problems Solved',
                     data: [3, 5, 2, 8, 4, 6, 9],
                     borderColor: '#2f8d46',
-                    backgroundColor: 'rgba(47, 141, 70, 0.1)',
+                    backgroundColor: 'rgba(47, 141, 70, 0.08)',
                     fill: true,
                     tension: 0.4,
-                    borderWidth: 3,
-                    pointBackgroundColor: '#2f8d46'
+                    borderWidth: 2.5,
+                    pointBackgroundColor: '#2f8d46',
+                    pointRadius: 4,
+                    pointHoverRadius: 6
                 }]
             },
             options: {
                 responsive: true,
                 plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true }, x: { grid: { display: false } } }
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' } },
+                    x: { grid: { display: false } }
+                }
             }
         });
 
-        loadDashboardData();
+        // Default difficulty chart
+        const diffCtx = document.getElementById('difficultyChart').getContext('2d');
+        new Chart(diffCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Easy', 'Medium', 'Hard'],
+                datasets: [{
+                    data: [65, 45, 14],
+                    backgroundColor: ['#2f8d46', '#f59e0b', '#ef4444'],
+                    borderWidth: 0,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true, pointStyle: 'circle' } } },
+                cutout: '65%'
+            }
+        });
+
+        // Default topic chart
+        const topicCtx = document.getElementById('topicMasteryChart').getContext('2d');
+        new Chart(topicCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Arrays', 'Strings', 'Trees', 'Graphs', 'DP', 'Greedy'],
+                datasets: [{
+                    label: 'Mastery %',
+                    data: [85, 72, 60, 45, 35, 68],
+                    backgroundColor: ['#2f8d46', '#34d399', '#10b981', '#f59e0b', '#ef4444', '#3b82f6'],
+                    borderRadius: 6,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.04)' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // ── Load Real Data if Available ──
+        async function loadDashboard() {
+            try {
+                const res = await fetch(`/api/latest-analysis/${userEmail}`);
+                const result = await res.json();
+                if (result.success && result.data) {
+                    document.getElementById('solved-count').textContent = result.data.stats.total;
+                    document.getElementById('rank-display').textContent = '#' + result.data.stats.rank;
+                }
+
+                const eventRes = await fetch('/api/activity/registrations');
+                const eventData = await eventRes.json();
+                if (eventData.success) {
+                    document.getElementById('events-count').textContent = eventData.total || 12;
+                }
+            } catch (e) { /* Fallback to defaults silently */ }
+        }
+        loadDashboard();
     </script>
-    <!-- Dynamic Particles -->
-    <script src="js/floating-particles.js"></script>
+    <footer style="margin-top: 3rem; padding-bottom: 2rem;">
+        <p style="text-align: center; color: var(--clr-text-muted);">© 2026 GeeksforGeeks Campus Club RIT. All rights reserved. &nbsp;|&nbsp;
+            <a href="contact.html">Contact Us</a> &nbsp;|&nbsp;
+            <a href="admin.html" style="color:var(--clr-primary); font-weight:bold;">Admin Portal</a>
+        </p>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="js/gamification.js"></script>
 </body>
 </html>

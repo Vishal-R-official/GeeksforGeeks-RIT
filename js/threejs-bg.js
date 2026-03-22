@@ -1,7 +1,7 @@
 /**
- * Three.js Hero Background — Premium Metallic Interactive
- * Features: MeshPhysicalMaterial for metallic look, vibrant colors,
- * drag-to-rotate interaction, and 60fps optimization.
+ * Premium Three.js Hero Background — Abstract Metallic Scene
+ * Features: Sleek, shining metallic geometry, environmental reflections,
+ * soft lighting, and smooth mouse-hover parallax interacting. No clicks required.
  */
 (function () {
     const canvas = document.getElementById('canvas3d');
@@ -11,149 +11,172 @@
     const W = () => container.offsetWidth;
     const H = () => container.offsetHeight;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+    // Remove interaction tooltip
+    const tooltip = document.querySelector('.interaction-tooltip');
+    if (tooltip) tooltip.style.display = 'none';
+
+    // Ensure model is behind text
+    container.style.zIndex = "0";
+    if (container.parentElement) {
+        container.parentElement.style.position = "relative";
+    }    // ── Renderer Setup with Fail-safe ──
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({ 
+            canvas, 
+            antialias: true, 
+            alpha: true, 
+            powerPreference: 'high-performance',
+            failIfMajorPerformanceCaveat: true 
+        });
+    } catch (e) {
+        console.warn("WebGL not supported or performance caveat. 3D Background disabled.");
+        container.style.background = "linear-gradient(135deg, #0a0f14 0%, #052c14 100%)";
+        return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(W(), H());
     renderer.setClearColor(0x000000, 0);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, W() / H(), 0.1, 200);
-    camera.position.set(0, 0, 8);
+    const camera = new THREE.PerspectiveCamera(45, W() / H(), 0.1, 200);
+    camera.position.set(0, 0, 15);
 
-    // ── Lighting ──
-    scene.add(new THREE.AmbientLight(0xffffff, 0.4)); // Brighter ambient for metallic reflection
+    // ── Mouse tracking for smooth hover parallax ──
+    const mouse = { x: 0, y: 0 };
+    const targetRotation = { x: 0, y: 0 };
 
-    const mainLight = new THREE.DirectionalLight(0xffffff, 1.5);
-    mainLight.position.set(5, 5, 5);
+    window.addEventListener('mousemove', (e) => {
+        mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+        mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    }, { passive: true });
+
+    // ── Lighting for Metallic Shine ──
+    scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
+    const mainLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    mainLight.position.set(10, 20, 10);
     scene.add(mainLight);
 
-    const greenSpot = new THREE.SpotLight(0x00ff88, 5, 20, Math.PI/4, 0.5, 1);
-    greenSpot.position.set(-4, 4, 3);
-    scene.add(greenSpot);
+    const backLight = new THREE.DirectionalLight(0x00ff88, 3.0);
+    backLight.position.set(-10, -10, -10);
+    scene.add(backLight);
 
-    const blueSpot = new THREE.SpotLight(0x00aaff, 4, 20, Math.PI/4, 0.5, 1);
-    blueSpot.position.set(4, -4, 3);
-    scene.add(blueSpot);
+    const fillLight = new THREE.PointLight(0x00aaff, 2.5, 50);
+    fillLight.position.set(5, 0, 5);
+    scene.add(fillLight);
 
-    // ── Central Metallic Torus Knot (Premium Look) ──
-    const coreGeo = new THREE.TorusKnotGeometry(1.6, 0.5, 150, 24);
-    
-    // Vibrant metallic physical material
-    const metallicMat = new THREE.MeshPhysicalMaterial({
-        color: 0x1da64a, // Vibrant GFG green
-        emissive: 0x073014,
-        roughness: 0.1,  // Very smooth
-        metalness: 0.9,  // Highly metallic
-        clearcoat: 1.0,  // Add shiny clearcoat layer
-        clearcoatRoughness: 0.1,
-        reflectivity: 1.0
+    // ── Core Object: Smooth Metallic Icosahedron (Optimized) ──
+    const coreGeometry = new THREE.IcosahedronGeometry(3.5, 3); // Detail level 3 (lower poly than 5 for stability)
+    const coreMaterial = new THREE.MeshStandardMaterial({
+        color: 0x111111,
+        roughness: 0.1, // Even glossier
+        metalness: 1.0, // Full metallic
+        emissive: 0x111111,
+        emissiveIntensity: 0.1
     });
     
-    const core = new THREE.Mesh(coreGeo, metallicMat);
+    // Create a dynamic shimmering effect using lights rather than PMREM which crashes on some drivers
+    const core = new THREE.Mesh(coreGeometry, coreMaterial);
     scene.add(core);
 
-    // Floating glowing dust particles around it
-    const dustGeo = new THREE.BufferGeometry();
-    const dustCount = 80;
-    const dustPos = new Float32Array(dustCount * 3);
-    for(let i=0; i < dustCount*3; i++) {
-        dustPos[i] = (Math.random() - 0.5) * 6;
+    // ── Orbiting Elements (Simplified) ──
+    const orbitGroup = new THREE.Group();
+    scene.add(orbitGroup);
+
+    const torusGeo = new THREE.TorusGeometry(5.2, 0.03, 12, 64); // Reduced segments
+    const torusMat = new THREE.MeshStandardMaterial({
+        color: 0x00ff88,
+        emissive: 0x00ff88,
+        emissiveIntensity: 0.6,
+        roughness: 0.2,
+        metalness: 0.8
+    });
+    const ring1 = new THREE.Mesh(torusGeo, torusMat);
+    ring1.rotation.x = Math.PI / 3;
+    orbitGroup.add(ring1);
+
+    const ring2 = new THREE.Mesh(torusGeo, torusMat);
+    ring2.rotation.y = Math.PI / 3;
+    ring2.scale.set(0.9, 0.9, 0.9);
+    orbitGroup.add(ring2);
+
+    const ring3 = new THREE.Mesh(torusGeo, torusMat);
+    ring3.rotation.z = Math.PI / 4;
+    ring3.scale.set(1.1, 1.1, 1.1);
+    orbitGroup.add(ring3);
+
+    // Optimized particles
+    const particleCount = 60; // Reduced from 80
+    const partGeo = new THREE.SphereGeometry(0.04, 6, 6);
+    const partMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5 });
+    for(let i=0; i<particleCount; i++) {
+        const p = new THREE.Mesh(partGeo, partMat);
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos((Math.random() * 2) - 1);
+        const r = 6.0 + Math.random() * 5;
+        p.position.set(
+            r * Math.sin(phi) * Math.cos(theta),
+            r * Math.sin(phi) * Math.sin(theta),
+            r * Math.cos(phi)
+        );
+        orbitGroup.add(p);
     }
-    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-    const dustMat = new THREE.PointsMaterial({
-        color: 0x38ff88,
-        size: 0.08,
-        transparent: true,
-        opacity: 0.8,
-        blending: THREE.AdditiveBlending
-    });
-    const dust = new THREE.Points(dustGeo, dustMat);
-    scene.add(dust);
 
-    // ── Interaction: Drag to Rotate ──
-    let isDragging = false;
-    let previousMousePosition = { x: 0, y: 0 };
-    let dragVelocity = { x: 0, y: 0 };
+    // ── Animation Loop with Delta Cap ──
+    const clock = new THREE.Clock();
     
-    container.style.cursor = 'grab';
-
-    container.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        container.style.cursor = 'grabbing';
-        previousMousePosition = { x: e.offsetX, y: e.offsetY };
-    });
-
-    // Make canvas transparent to pointer events but parent container catch them
-    canvas.style.pointerEvents = 'none';
-
-    container.addEventListener('mousemove', (e) => {
-        if (isDragging) {
-            const deltaMove = {
-                x: e.offsetX - previousMousePosition.x,
-                y: e.offsetY - previousMousePosition.y
-            };
-
-            // Direct rotation tracking drag
-            core.rotation.y += deltaMove.x * 0.005;
-            core.rotation.x += deltaMove.y * 0.005;
-
-            // Store velocity for inertia
-            dragVelocity.x = deltaMove.x * 0.005;
-            dragVelocity.y = deltaMove.y * 0.005;
-
-            previousMousePosition = { x: e.offsetX, y: e.offsetY };
-        }
-    });
-
-    window.addEventListener('mouseup', () => {
-        isDragging = false;
-        container.style.cursor = 'grab';
-    });
-    
-    container.addEventListener('mouseleave', () => {
-        isDragging = false;
-        container.style.cursor = 'grab';
-    });
-
-
-    // ── Resize ──
-    const onResize = () => {
-        renderer.setSize(W(), H());
-        camera.aspect = W() / H();
-        camera.updateProjectionMatrix();
-    };
-    window.addEventListener('resize', onResize);
-
-    // ── Animation Loop ──
-    let t = 0;
-    let lastFrame = 0;
-
-    function animate(now) {
+    function animate() {
         requestAnimationFrame(animate);
+        let delta = clock.getDelta();
+        if (delta > 0.1) delta = 0.1; // Cap delta to prevent logic "teleports" on stutter
+        const time = clock.getElapsedTime();
 
-        // Throttle to 60fps max
-        if (now - lastFrame < 14) return;
-        lastFrame = now;
-        t += 0.01;
+        // 1. Base smooth animations
+        core.rotation.y += delta * 0.12;
+        core.rotation.x += delta * 0.06;
+        
+        // Subtle breathing scale
+        const scaleBase = 1.0 + Math.sin(time * 1.2) * 0.02;
+        core.scale.set(scaleBase, scaleBase, scaleBase);
 
-        if (!isDragging) {
-            // Baseline auto-rotation + inertia
-            core.rotation.y += (0.005 + dragVelocity.x);
-            core.rotation.x += (0.002 + dragVelocity.y);
-            
-            // Damping inertia
-            dragVelocity.x *= 0.95;
-            dragVelocity.y *= 0.95;
-            
-            // Hover bob effect
-            core.position.y = Math.sin(t * 2) * 0.2;
-        }
+        orbitGroup.rotation.y += delta * 0.15;
+        orbitGroup.rotation.z += delta * 0.08;
 
-        // Slowly rotate dust cloud
-        dust.rotation.y = t * -0.5;
-        dust.rotation.z = t * 0.2;
+        // 2. Hover Parallax Interactivity (smooth follow)
+        targetRotation.x = mouse.y * 0.3;
+        targetRotation.y = mouse.x * 0.3;
+
+        scene.rotation.x += (targetRotation.x - scene.rotation.x) * 0.04;
+        scene.rotation.y += (targetRotation.y - scene.rotation.y) * 0.04;
+
+        // Shift camera slightly based on mouse
+        camera.position.x += (mouse.x * 1.5 - camera.position.x) * 0.04;
+        camera.position.y += (-mouse.y * 1.5 - camera.position.y) * 0.04;
+        camera.lookAt(scene.position);
 
         renderer.render(scene, camera);
     }
-    requestAnimationFrame(animate);
+
+    animate();
+
+    // ── Resize Handler ──
+    const ro = new ResizeObserver(() => {
+        const width = W();
+        const height = H();
+        if (width === 0 || height === 0) return;
+        renderer.setSize(width, height);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        
+        // Adjust scale for mobile
+        if(width < 768) {
+            scene.scale.set(0.65, 0.65, 0.65);
+        } else {
+            scene.scale.set(1, 1, 1);
+        }
+    });
+    ro.observe(container);
+
 })();

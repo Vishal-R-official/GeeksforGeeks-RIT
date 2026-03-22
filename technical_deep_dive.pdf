@@ -1,0 +1,52 @@
+# Technical Deep Dive: GFG Campus Club RIT
+
+This document provides a technical breakdown of the programming languages, architectural patterns, and AI models used in this project.
+
+## 💻 Language & Technology Stack
+
+### 1. **HTML5 (HyperText Markup Language)**
+- **Where**: Found in [index.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/index.html), [ai-mentor.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/ai-mentor.html), [dashboard.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/dashboard.html), etc.
+- **Role**: Provides the **semantic structure** of the website. We use modern tags like `<main>`, `<section>`, and `<aside>` to ensure the site is accessible and SEO-friendly.
+
+### 2. **CSS3 (Cascading Style Sheets)**
+- **Where**: [css/style.css](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/css/style.css), [css/components.css](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/css/components.css).
+- **Role**: Handles the **visual design and layout**. 
+- **Technical Highlights**: 
+  - **CSS Variables**: Used for consistent branding (e.g., `--clr-primary`).
+  - **Flexbox & Grid**: Used for responsive, multi-column layouts.
+  - **Animations**: CSS `@keyframes` power the shimmering texts and slide-in effects.
+  - **Glassmorphism**: Achieved using `backdrop-filter: blur()` and semi-transparent RGBA colors.
+
+### 3. **JavaScript (ES6+)**
+- **Where**: [js/script.js](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/js/script.js), [js/floating-particles.js](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/js/floating-particles.js), [server.js](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/server.js).
+- **Role**: The **logic engine** for both the browser and the server.
+- **Client-Side**: Handles DOM manipulation, 3D rendering (Three.js), and asynchronous API calls (`fetch`) to the backend.
+- **Server-Side (Node.js)**: Runs on the server to handle security, database storage, and AI processing.
+
+### 4. **JSON (JavaScript Object Notation)**
+- **Where**: [package.json](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/package.json), [.env](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/.env) (simulated).
+- **Role**: **Data exchange and configuration**. Used to manage project dependencies and structured data sent between the AI and the user.
+
+---
+
+## 🤖 AI & Data Models
+
+### **AI Model: Google Gemini 1.5 Flash**
+- **Technical ID**: `gemini-flash-latest`.
+- **Why**: We chose "Flash" because it provides **low-latency** (fast) responses, making the AI Mentor feel snappy and real-time.
+- **Integration**: Communicates via the Google Generative AI Node.js SDK, using a RESTful API architecture.
+
+### **Mongoose Data Models (MongoDB)**
+We use **Mongoose** to define the "schema" (structure) of our data in MongoDB Atlas:
+1.  **User Model**: Stores emails, registration dates, and personalized progress.
+2.  **Activity Model**: Powers the "Live Feed" by tracking every user action with timestamps.
+3.  **Message Model**: Archives chat history for the AI Mentor to provide contextual help.
+
+---
+
+## 🏗️ Architectural Overview
+
+The project follows a **Client-Server Architecture**:
+- **The Client (Frontend)**: Requests data and renders visuals using JavaScript.
+- **The Server (Backend)**: An **Express.js** app that acts as a secure middleware, protecting your API keys while communicating with MongoDB and the Gemini AI.
+- **The Database**: A cloud-based **NoSQL** storage system (MongoDB Atlas) that keeps the community data persistent.

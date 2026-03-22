@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | GFG RIT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .admin-section {
+            max-width: 1300px;
+            margin: 100px auto 60px;
+            padding: 0 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 10px 20px;
+            background: var(--clr-bg-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-sm);
+            color: var(--clr-text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-tab:hover { border-color: rgba(47,141,70,0.3); color: var(--clr-text-main); }
+        .admin-tab.active { background: rgba(47,141,70,0.12); border-color: var(--clr-primary); color: var(--clr-primary); font-weight: 600; }
+        .admin-tab .count { background: rgba(47,141,70,0.2); padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .admin-card {
+            background: var(--clr-bg-card);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--clr-text-muted);
+            border-bottom: 1px solid var(--clr-border);
+        }
+
+        .admin-table td {
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            color: var(--clr-text-main);
+        }
+
+        .admin-table tr:hover td { background: rgba(47,141,70,0.03); }
+
+        .btn-delete {
+            background: rgba(239,68,68,0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239,68,68,0.3);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-delete:hover { background: rgba(239,68,68,0.2); }
+
+        .stat-mini {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-mini-card {
+            background: var(--clr-bg-card);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-md);
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stat-mini-card .icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .stat-mini-card h3 { font-size: 1.5rem; margin: 0; }
+        .stat-mini-card p { font-size: 0.8rem; color: var(--clr-text-muted); margin: 0; }
+
+        .seed-section {
+            text-align: center;
+            padding: 2rem;
+            border: 2px dashed var(--clr-border);
+            border-radius: var(--radius-lg);
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .admin-table { display: block; overflow-x: auto; }
+        }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="dark-theme">
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-code"></i> GFG RIT</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ai-mentor.html">AI Mentor</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Tools <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-path.html">Learning Path</a></li>
+                        <li><a href="profile-analyzer.html">GFG Analyzer</a></li>
+                    </ul>
+                </li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Community <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="community.html">Team Finder</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="nav-auth"><a href="register.html" class="btn btn-primary small" style="text-decoration:none; white-space:nowrap;"><i class="fa-solid fa-user-plus"></i> Join Us</a></div>
+            <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main class="admin-section">
+        <div class="admin-header">
+            <div>
+                <h1><i class="fa-solid fa-shield-halved" style="color:var(--clr-primary);"></i> Admin Portal</h1>
+                <p style="color:var(--clr-text-muted);margin:0;">Manage events, users, messages, and content.</p>
+            </div>
+            <button class="btn btn-primary" id="seed-btn">
+                <i class="fa-solid fa-database"></i> Seed Database
+            </button>
+        </div>
+
+        <div class="stat-mini">
+            <div class="stat-mini-card">
+                <div class="icon" style="background:rgba(47,141,70,0.12);color:#2f8d46;"><i class="fa-solid fa-users"></i></div>
+                <div><h3 id="stat-members">--</h3><p>Members</p></div>
+            </div>
+            <div class="stat-mini-card">
+                <div class="icon" style="background:rgba(59,130,246,0.12);color:#3b82f6;"><i class="fa-solid fa-envelope"></i></div>
+                <div><h3 id="stat-messages">--</h3><p>Messages</p></div>
+            </div>
+            <div class="stat-mini-card">
+                <div class="icon" style="background:rgba(139,92,246,0.12);color:#8b5cf6;"><i class="fa-solid fa-chart-pie"></i></div>
+                <div><h3 id="stat-analyses">--</h3><p>Analyses</p></div>
+            </div>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="members">
+                <i class="fa-solid fa-users"></i> Members <span class="count" id="tab-count-members">0</span>
+            </button>
+            <button class="admin-tab" data-tab="messages">
+                <i class="fa-solid fa-envelope"></i> Messages <span class="count" id="tab-count-messages">0</span>
+            </button>
+            <button class="admin-tab" data-tab="analyses">
+                <i class="fa-solid fa-chart-line"></i> Profile Analyses <span class="count" id="tab-count-analyses">0</span>
+            </button>
+            <button class="admin-tab" data-tab="events">
+                <i class="fa-solid fa-calendar-alt"></i> Events <span class="count" id="tab-count-events">0</span>
+            </button>
+            <button class="admin-tab" data-tab="resources">
+                <i class="fa-solid fa-book"></i> Resources <span class="count" id="tab-count-resources">0</span>
+            </button>
+            <button class="admin-tab" data-tab="blogs">
+                <i class="fa-solid fa-blog"></i> Blogs <span class="count" id="tab-count-blogs">0</span>
+            </button>
+        </div>
+
+        <!-- Members Tab -->
+        <div class="tab-content active" id="tab-members">
+            <div class="admin-card">
+                <table class="admin-table">
+                    <thead><tr>
+                        <th>Name</th><th>Email</th><th>College ID</th><th>Year</th><th>Branch</th><th>Date</th><th>Action</th>
+                    </tr></thead>
+                    <tbody id="members-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Messages Tab -->
+        <div class="tab-content" id="tab-messages">
+            <div class="admin-card">
+                <table class="admin-table">
+                    <thead><tr>
+                        <th>Name</th><th>Email</th><th>Message</th><th>Date</th><th>Action</th>
+                    </tr></thead>
+                    <tbody id="messages-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Analyses Tab -->
+        <div class="tab-content" id="tab-analyses">
+            <div class="admin-card">
+                <table class="admin-table">
+                    <thead><tr>
+                        <th>Email</th><th>Profile URL</th><th>Total Solved</th><th>Rank</th><th>Date</th>
+                    </tr></thead>
+                    <tbody id="analyses-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Events Tab -->
+        <div class="tab-content" id="tab-events">
+            <div class="admin-card">
+                <div style="display:flex; justify-content:space-between; margin-bottom:1rem; align-items:center;">
+                    <h3 style="margin:0;">Manage Events</h3>
+                    <button class="btn btn-outline small" onclick="document.getElementById('add-event-form').style.display='block'">+ Add Event</button>
+                </div>
+                <form id="add-event-form" style="display:none; background:rgba(255,255,255,0.02); padding:1rem; border-radius:8px; margin-bottom:1rem;" onsubmit="event.preventDefault(); submitAdminForm('events');">
+                    <div class="grid-2" style="gap:1rem; margin-bottom:1rem;">
+                        <input type="text" id="ev-title" placeholder="Event Title" required style="width:100%; padding:8px; background:var(--clr-bg-main); border:1px solid var(--clr-border); color:#fff; border-radius:4px;">
+                        <input type="date" id="ev-date" required style="width:100%; padding:8px; background:var(--clr-bg-main); border:1px solid var(--clr-border); color:#fff; border-radius:4px;">
+                        <input type="text" id="ev-link" placeholder="Register Link" required style="width:100%; padding:8px; background:var(--clr-bg-main); border:1px solid var(--clr-border); color:#fff; border-radius:4px;">
+                        <input type="text" id="ev-desc" placeholder="Short Description" required style="width:100%; padding:8px; background:var(--clr-bg-main); border:1px solid var(--clr-border); color:#fff; border-radius:4px;">
+                    </div>
+                    <div style="display:flex; gap:0.5rem;">
+                        <button type="submit" class="btn btn-primary small">Save Event</button>
+                        <button type="button" class="btn btn-text small" onclick="document.getElementById('add-event-form').style.display='none'">Cancel</button>
+                    </div>
+                </form>
+                <table class="admin-table">
+                    <thead><tr><th>Title</th><th>Date</th><th>Link</th><th>Action</th></tr></thead>
+                    <tbody id="events-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Resources Tab -->
+        <div class="tab-content" id="tab-resources">
+            <div class="admin-card">
+                <div style="display:flex; justify-content:space-between; margin-bottom:1rem; align-items:center;">
+                    <h3 style="margin:0;">Manage Resources</h3>
+                    <button class="btn btn-outline small" onclick="document.getElementById('add-res-form').style.display='block'">+ Add Resource</button>
+                </div>
+                <form id="add-res-form" style="display:none; background:rgba(255,255,255,0.02); padding:1rem; border-radius:8px; margin-bottom:1rem;" onsubmit="event.preventDefault(); submitAdminForm('resources');">
+                    <div class="grid-2" style="gap:1rem; margin-bottom:1rem;">
+                        <input type="text" id="res-title" placeholder="Resource Title" required style="width:100%; padding:8px; background:var(--clr-bg-main); border:1px solid var(--clr-border); color:#fff; border-radius:4px;">
+                        <input type="text" id="res-category" placeholder="Category (e.g. React, DSA)" required style="width:100%; padding:8px; background:var(--clr-bg-main); border:1px solid var(--clr-border); color:#fff; border-radius:4px;">
+                        <select id="res-level" required style="width:100%; padding:8px; background:var(--clr-bg-main); border:1px solid var(--clr-border); color:#fff; border-radius:4px;">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                        <input type="text" id="res-link" placeholder="Article/Video Link" required style="width:100%; padding:8px; background:var(--clr-bg-main); border:1px solid var(--clr-border); color:#fff; border-radius:4px;">
+                    </div>
+                    <div style="display:flex; gap:0.5rem;">
+                        <button type="submit" class="btn btn-primary small">Save Resource</button>
+                        <button type="button" class="btn btn-text small" onclick="document.getElementById('add-res-form').style.display='none'">Cancel</button>
+                    </div>
+                </form>
+                <table class="admin-table">
+                    <thead><tr><th>Title</th><th>Category</th><th>Level</th><th>Action</th></tr></thead>
+                    <tbody id="resources-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Blogs Tab -->
+        <div class="tab-content" id="tab-blogs">
+            <div class="admin-card">
+                <h3 style="margin:0; margin-bottom:1rem;">Manage Blogs</h3>
+                <table class="admin-table">
+                    <thead><tr><th>Title</th><th>Author</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="blogs-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        // Security Check
+        function checkAdminAccess() {
+            const email = localStorage.getItem('gfg_user_email');
+            if (email !== 'vishalramesh369@gmail.com') {
+                document.body.innerHTML = `
+                    <div style="display:flex; height:100vh; align-items:center; justify-content:center; flex-direction:column; background:var(--clr-bg-main); color:#fff; font-family:var(--font-heading);">
+                        <i class="fa-solid fa-lock" style="font-size:4rem; color:#ef4444; margin-bottom:1rem;"></i>
+                        <h1>Access Denied</h1>
+                        <p style="color:var(--clr-text-muted);">You do not have permission to view the admin portal.</p>
+                        <a href="index.html" class="btn btn-primary" style="margin-top:2rem;">Return to Home</a>
+                    </div>
+                `;
+                return false;
+            }
+            return true;
+        }
+
+        // Helper for secure API requests
+        async function secureFetch(url, options = {}) {
+            const token = localStorage.getItem('gfg_token');
+            const headers = {
+                ...options.headers,
+                'Authorization': `Bearer ${token}`
+            };
+            const response = await fetch(url, { ...options, headers });
+            if (response.status === 401 || response.status === 403) {
+                alert('Session expired or unauthorized. Please log in again.');
+                window.location.href = 'index.html';
+                return null;
+            }
+            return response;
+        }
+
+        // Load data
+        async function loadData() {
+            if (!checkAdminAccess()) return;
+            try {
+                // Members
+                const memRes = await secureFetch('/api/admin/registrations');
+                if (!memRes) return;
+                const memData = await memRes.json();
+                if (memData.success) {
+                    document.getElementById('stat-members').textContent = memData.total;
+                    document.getElementById('tab-count-members').textContent = memData.total;
+                    const tbody = document.getElementById('members-tbody');
+                    tbody.innerHTML = memData.data.map(m => `
+                        <tr>
+                            <td><strong>${m.fullName}</strong></td>
+                            <td>${m.email}</td>
+                            <td>${m.collegeId}</td>
+                            <td>${m.year || '-'}</td>
+                            <td>${m.branch || '-'}</td>
+                            <td>${new Date(m.registeredAt).toLocaleDateString()}</td>
+                            <td><button class="btn-delete" onclick="deleteItem('registrations', '${m._id}')"><i class="fa-solid fa-trash"></i></button></td>
+                        </tr>`).join('');
+                }
+
+                // Messages
+                const msgRes = await secureFetch('/api/admin/contacts');
+                const msgData = await msgRes.json();
+                if (msgData.success) {
+                    document.getElementById('stat-messages').textContent = msgData.total;
+                    document.getElementById('tab-count-messages').textContent = msgData.total;
+                    const tbody = document.getElementById('messages-tbody');
+                    tbody.innerHTML = msgData.data.map(m => `
+                        <tr>
+                            <td><strong>${m.name}</strong></td>
+                            <td>${m.email}</td>
+                            <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;">${m.message}</td>
+                            <td>${new Date(m.submittedAt).toLocaleDateString()}</td>
+                            <td><button class="btn-delete" onclick="deleteItem('contacts', '${m._id}')"><i class="fa-solid fa-trash"></i></button></td>
+                        </tr>`).join('');
+                }
+
+                // Analyses
+                const anaRes = await secureFetch('/api/admin/analyses');
+                const anaData = await anaRes.json();
+                if (anaData.success) {
+                    document.getElementById('stat-analyses').textContent = anaData.total;
+                    document.getElementById('tab-count-analyses').textContent = anaData.total;
+                    const tbody = document.getElementById('analyses-tbody');
+                    tbody.innerHTML = anaData.data.map(a => `
+                        <tr>
+                            <td>${a.email}</td>
+                            <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;"><a href="${a.profileUrl}" target="_blank" style="color:var(--clr-primary);">${a.profileUrl}</a></td>
+                            <td>${a.stats?.total || '-'}</td>
+                            <td>${a.stats?.rank || '-'}</td>
+                            <td>${new Date(a.analyzedAt).toLocaleDateString()}</td>
+                        </tr>`).join('');
+                }
+
+                // Events
+                const evtRes = await secureFetch('/api/admin/events');
+                if (evtRes) {
+                    const evtData = await evtRes.json();
+                    if (evtData.success) {
+                        document.getElementById('tab-count-events').textContent = evtData.data.length;
+                        document.getElementById('events-tbody').innerHTML = evtData.data.map(e => `
+                            <tr>
+                                <td><strong>${e.title}</strong></td>
+                                <td>${new Date(e.date).toLocaleDateString()}</td>
+                                <td><a href="${e.link}" target="_blank" style="color:var(--clr-primary);">Link</a></td>
+                                <td><button class="btn-delete" onclick="deleteItem('events', '${e._id}')"><i class="fa-solid fa-trash"></i></button></td>
+                            </tr>`).join('');
+                    }
+                }
+
+                // Resources
+                const resRes = await secureFetch('/api/admin/resources');
+                if (resRes) {
+                    const resData = await resRes.json();
+                    if (resData.success) {
+                        document.getElementById('tab-count-resources').textContent = resData.data.length;
+                        document.getElementById('resources-tbody').innerHTML = resData.data.map(r => `
+                            <tr>
+                                <td><strong>${r.title}</strong></td>
+                                <td>${r.category}</td>
+                                <td>${r.level}</td>
+                                <td><button class="btn-delete" onclick="deleteItem('resources', '${r._id}')"><i class="fa-solid fa-trash"></i></button></td>
+                            </tr>`).join('');
+                    }
+                }
+
+                // Blogs
+                const blgRes = await secureFetch('/api/admin/blogs');
+                if (blgRes) {
+                    const blgData = await blgRes.json();
+                    if (blgData.success) {
+                        document.getElementById('tab-count-blogs').textContent = blgData.data.length;
+                        document.getElementById('blogs-tbody').innerHTML = blgData.data.map(b => `
+                            <tr>
+                                <td><strong>${b.title}</strong></td>
+                                <td>${b.author}</td>
+                                <td>${new Date(b.createdAt).toLocaleDateString()}</td>
+                                <td><span style="padding:2px 8px; border-radius:10px; font-size:12px; background:${b.status==='accepted'?'rgba(47,141,70,0.2)':'rgba(239,160,0,0.2)'}; color:${b.status==='accepted'?'#4ade80':'#facc15'};">${b.status}</span></td>
+                                <td>
+                                    ${b.status==='pending' ? `<button class="btn btn-primary small" style="margin-right:5px;" onclick="updateItem('blogs', '${b._id}', 'accept')"><i class="fa-solid fa-check"></i></button>` : ''}
+                                    <button class="btn-delete" onclick="deleteItem('blogs', '${b._id}')"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>`).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load admin data:', error);
+            }
+        }
+
+        async function deleteItem(type, id) {
+            if (!confirm('Are you sure you want to delete this item?')) return;
+            try {
+                await secureFetch(`/api/admin/${type}/${id}`, { method: 'DELETE' });
+                loadData();
+            } catch (e) { alert('Failed to delete.'); }
+        }
+
+        async function updateItem(type, id, action) {
+            try {
+                await secureFetch(`/api/admin/${type}/${id}/${action}`, { method: 'PUT' });
+                loadData();
+            } catch (e) { alert('Failed to update.'); }
+        }
+
+        async function submitAdminForm(type) {
+            let body = {};
+            if (type === 'events') {
+                body = {
+                    title: document.getElementById('ev-title').value,
+                    date: document.getElementById('ev-date').value,
+                    link: document.getElementById('ev-link').value,
+                    description: document.getElementById('ev-desc').value
+                };
+            } else if (type === 'resources') {
+                body = {
+                    title: document.getElementById('res-title').value,
+                    category: document.getElementById('res-category').value,
+                    level: document.getElementById('res-level').value,
+                    link: document.getElementById('res-link').value
+                };
+            }
+
+            try {
+                const res = await secureFetch(`/api/admin/${type}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Successfully added!');
+                    loadData();
+                    if(type === 'events') document.getElementById('add-event-form').reset();
+                    if(type === 'resources') document.getElementById('add-res-form').reset();
+                } else {
+                    alert('Failed to add.');
+                }
+            } catch (e) { alert('API Error.'); }
+        }
+
+        // Seed
+        document.getElementById('seed-btn').addEventListener('click', async () => {
+            const btn = document.getElementById('seed-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Seeding...';
+            try {
+                const res = await secureFetch('/api/seed', { method: 'POST' });
+                const data = await res.json();
+                alert(data.message);
+                loadData();
+            } catch (e) { alert('Failed to seed database.'); }
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-database"></i> Seed Database';
+        });
+
+        // Initialize
+        if (checkAdminAccess()) {
+            loadData();
+        }
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

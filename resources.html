@@ -8,18 +8,133 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
-        .page-hero { background: linear-gradient(135deg, var(--clr-bg-surface) 0%, #0a200f 100%); padding: 140px 5% 60px; text-align:center; border-bottom:1px solid var(--clr-border); }
-        .page-hero p { color:var(--clr-text-muted); max-width:600px; margin:0 auto; font-size:1.1rem; }
-        .rc { background:var(--clr-bg-card); border:1px solid var(--clr-border); border-radius:var(--radius-md); padding:1.5rem; transition:all 0.3s; }
-        .rc:hover { transform:translateY(-4px); box-shadow: 0 8px 30px rgba(47,141,70,0.15); border-color:rgba(47,141,70,0.4); }
-        .rc-icon { font-size:2rem; margin-bottom:1rem; }
-        .rc h4 { margin-bottom:0.4rem; }
-        .rc p { color:var(--clr-text-muted); font-size:0.9rem; margin-bottom:1rem; }
-        .roadmap-cta { background:linear-gradient(135deg, #0a200f, var(--clr-bg-card)); border:1px solid var(--clr-primary-light); border-radius:var(--radius-lg); padding:3rem; text-align:center; margin-top:3rem; }
+        .resource-section {
+            max-width: 1200px;
+            margin: 100px auto 60px;
+            padding: 0 20px;
+        }
+
+        .resource-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .resource-header p { color: var(--clr-text-muted); max-width: 600px; margin: 0.5rem auto 0; }
+
+        .level-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .level-tab {
+            padding: 10px 24px;
+            border-radius: 30px;
+            background: var(--clr-bg-surface);
+            border: 1px solid var(--clr-border);
+            color: var(--clr-text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .level-tab:hover { border-color: rgba(47,141,70,0.3); color: var(--clr-text-main); }
+        .level-tab.active { background: var(--clr-primary); color: #fff; border-color: var(--clr-primary); }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .resource-card {
+            background: var(--clr-bg-card);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(47, 141, 70, 0.4);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .resource-card .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .resource-card .desc { color: var(--clr-text-muted); font-size: 0.88rem; margin-bottom: 1.2rem; flex: 1; line-height: 1.6; }
+
+        .resource-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .res-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 8px 14px;
+            background: var(--clr-bg-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-sm);
+            color: var(--clr-text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .res-link:hover {
+            border-color: rgba(47, 141, 70, 0.5);
+            background: rgba(47, 141, 70, 0.05);
+            color: var(--clr-primary);
+            transform: translateX(3px);
+        }
+
+        .res-link i { width: 16px; text-align: center; }
+
+        .res-link.article i { color: #2f8d46; }
+        .res-link.video i { color: #ef4444; }
+        .res-link.practice i { color: #3b82f6; }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--clr-bg-card), rgba(47, 141, 70, 0.05));
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .cta-section h2 { margin-bottom: 0.5rem; }
+        .cta-section p { color: var(--clr-text-muted); margin-bottom: 1.5rem; }
+
+        @media (max-width:768px) {
+            .resources-grid { grid-template-columns: 1fr; }
+            .level-tabs { flex-wrap: wrap; }
+        }
     </style>
 </head>
-<body>
+<body class="dark-theme">
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo"><i class="fa-solid fa-code"></i> GFG RIT</a>
@@ -27,155 +142,203 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="ai-mentor.html">AI Mentor</a></li>
                 <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="learning-path.html">Learning Path</a></li>
-                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Tools <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-path.html">Learning Path</a></li>
+                        <li><a href="profile-analyzer.html">GFG Analyzer</a></li>
+                    </ul>
+                </li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="resources.html" class="active">Resources</a></li>
-                <li><a href="community.html">Community</a></li>
-                <li><a href="blog.html">Blogs</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Community <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="community.html">Team Finder</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </li>
             </ul>
-            <a href="register.html" class="btn btn-primary small">Join Us</a>
+            <div class="nav-auth"><a href="register.html" class="btn btn-primary small" style="text-decoration:none; white-space:nowrap;"><i class="fa-solid fa-user-plus"></i> Join Us</a></div>
             <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
         </div>
     </nav>
 
-    <div class="page-hero">
-        <div class="badge"><i class="fa-solid fa-book-open"></i> Learning Resources</div>
-        <h1>Your <span class="highlight-text">Roadmap</span> to Mastery</h1>
-        <p>Curated learning paths from beginner Python to advanced system design. Start anywhere.</p>
-    </div>
+    <main class="resource-section">
+        <div class="resource-header">
+            <div class="badge"><i class="fa-solid fa-book-open"></i> Curated Library</div>
+            <h1>Learning <span class="highlight-text">Resources</span></h1>
+            <p>Hand-picked GFG articles, video tutorials, and practice problems to accelerate your coding journey.</p>
+        </div>
 
-    <main>
-        <section>
-            <div class="resource-categories">
-                <div class="resource-tier">
-                    <h3 class="tier-title beginner"><i class="fa-solid fa-seedling"></i> Beginner</h3>
-                    <div class="resource-cards">
-                        <div class="rc"><div class="rc-icon" style="color:#2f8d46"><i class="fa-solid fa-code"></i></div><h4>Programming Basics</h4><p>Variables, loops, functions, and logic building in Python and C++.</p><a href="https://www.geeksforgeeks.org/python-programming-language/" target="_blank" class="btn btn-text">Start Learning <i class="fa-solid fa-arrow-right"></i></a></div>
-                        <div class="rc"><div class="rc-icon" style="color:#3b82f6"><i class="fa-solid fa-layer-group"></i></div><h4>Arrays and Strings</h4><p>Fundamental data structures: sliding window, two pointers, prefix sum.</p><a href="https://www.geeksforgeeks.org/array-data-structure/" target="_blank" class="btn btn-text">Start Learning <i class="fa-solid fa-arrow-right"></i></a></div>
-                        <div class="rc"><div class="rc-icon" style="color:#8b5cf6"><i class="fa-solid fa-link"></i></div><h4>Linked Lists</h4><p>Singly, doubly linked lists, fast-slow pointers, reversals.</p><a href="https://www.geeksforgeeks.org/data-structures/linked-list/" target="_blank" class="btn btn-text">Start Learning <i class="fa-solid fa-arrow-right"></i></a></div>
-                    </div>
-                </div>
-                <div class="resource-tier">
-                    <h3 class="tier-title intermediate"><i class="fa-solid fa-tree"></i> Intermediate</h3>
-                    <div class="resource-cards">
-                        <div class="rc"><div class="rc-icon" style="color:#10b981"><i class="fa-solid fa-network-wired"></i></div><h4>Trees & BSTs</h4><p>Binary trees, BSTs, AVL trees, all traversal algorithms.</p><a href="https://www.geeksforgeeks.org/binary-tree-data-structure/" target="_blank" class="btn btn-text">Start Learning <i class="fa-solid fa-arrow-right"></i></a></div>
-                        <div class="rc"><div class="rc-icon" style="color:#f59e0b"><i class="fa-solid fa-project-diagram"></i></div><h4>Graphs</h4><p>BFS, DFS, Dijkstra, Bellman-Ford, Union-Find, Topological Sort.</p><a href="https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/" target="_blank" class="btn btn-text">Start Learning <i class="fa-solid fa-arrow-right"></i></a></div>
-                        <div class="rc"><div class="rc-icon" style="color:#ef4444"><i class="fa-solid fa-lightbulb"></i></div><h4>Dynamic Programming</h4><p>Memoization, tabulation, and 50+ classic DP problems explained.</p><a href="https://www.geeksforgeeks.org/dynamic-programming/" target="_blank" class="btn btn-text">Start Learning <i class="fa-solid fa-arrow-right"></i></a></div>
-                    </div>
-                </div>
-                <div class="resource-tier">
-                    <h3 class="tier-title advanced"><i class="fa-solid fa-fire"></i> Advanced</h3>
-                    <div class="resource-cards">
-                        <div class="rc"><div class="rc-icon" style="color:#eab308"><i class="fa-solid fa-trophy"></i></div><h4>Competitive Programming</h4><p>Advanced algorithms: segment trees, bit manipulation, FFT, geometry.</p><a href="https://www.geeksforgeeks.org/competitive-programming-a-complete-guide/" target="_blank" class="btn btn-text">Start Learning <i class="fa-solid fa-arrow-right"></i></a></div>
-                        <div class="rc"><div class="rc-icon" style="color:#06b6d4"><i class="fa-solid fa-server"></i></div><h4>System Design</h4><p>Design Netflix, Uber, WhatsApp — scalability, load balancers, CDN.</p><a href="https://www.geeksforgeeks.org/system-design-tutorial/" target="_blank" class="btn btn-text">Start Learning <i class="fa-solid fa-arrow-right"></i></a></div>
-                        <div class="rc"><div class="rc-icon" style="color:#db2777"><i class="fa-solid fa-briefcase"></i></div><h4>Interview Preparation</h4><p>FAANG questions, mock interview tips, and company-specific guides.</p><a href="https://www.geeksforgeeks.org/must-do-coding-questions-company-wise/" target="_blank" class="btn btn-text">Start Learning <i class="fa-solid fa-arrow-right"></i></a></div>
-                    </div>
-                </div>
-            </div>
+        <div class="level-tabs">
+            <button class="level-tab active" data-level="beginner">🌱 Beginner</button>
+            <button class="level-tab" data-level="intermediate">🌿 Intermediate</button>
+            <button class="level-tab" data-level="advanced">🌳 Advanced</button>
+        </div>
 
-            <div class="roadmap-cta">
-                <i class="fa-solid fa-map-location-dot" style="font-size:2.5rem;color:var(--clr-primary);display:block;margin-bottom:1rem;"></i>
-                <h3>Need a Personalized Roadmap?</h3>
-                <p style="color:var(--clr-text-muted);margin:0.5rem auto 1.5rem;max-width:500px;">Join our club and our mentors will help create a learning path based on your year, branch, and target company.</p>
-                <button onclick="openModal('roadmap-modal')" class="btn btn-primary">Get My Roadmap <i class="fa-solid fa-route"></i></button>
-            </div>
-        </section>
+        <div class="resources-grid" id="resources-grid"></div>
+
+        <div class="cta-section">
+            <h2>Want a Personalized Roadmap?</h2>
+            <p>Generate a custom learning path based on your skill level and goals.</p>
+            <a href="learning-path.html" class="btn btn-primary">Generate Roadmap <i class="fa-solid fa-route"></i></a>
+        </div>
     </main>
 
-    <!-- Roadmap Modal -->
-    <div class="modal" id="roadmap-modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal('roadmap-modal')">&times;</span>
-            <div id="roadmap-form-step">
-                <h2>Generate Roadmap</h2>
-                <p style="color:var(--clr-text-muted);margin-bottom:1.5rem;">Tell us about yourself to get a personalized tech roadmap.</p>
-                <form id="roadmap-form" onsubmit="generateRoadmap(event)">
-                    <select id="roadmap-year" required style="width:100%;padding:12px;margin-bottom:1rem;background:var(--clr-bg-main);color:var(--clr-text-main);border:1px solid var(--clr-border);border-radius:var(--radius-sm);">
-                        <option value="" disabled selected>Current Year</option>
-                        <option value="1">1st Year</option>
-                        <option value="2">2nd Year</option>
-                        <option value="3">3rd Year</option>
-                        <option value="4">4th Year</option>
-                    </select>
-                    <select id="roadmap-goal" required style="width:100%;padding:12px;margin-bottom:1.5rem;background:var(--clr-bg-main);color:var(--clr-text-main);border:1px solid var(--clr-border);border-radius:var(--radius-sm);">
-                        <option value="" disabled selected>Target Goal</option>
-                        <option value="faang">FAANG / Top Tech</option>
-                        <option value="web">Full Stack Web Dev</option>
-                        <option value="ml">Data Science / ML</option>
-                        <option value="competitive">Competitive Programming</option>
-                    </select>
-                    <button type="submit" class="btn btn-primary w-100">Generate <i class="fa-solid fa-wand-magic-sparkles"></i></button>
-                </form>
-            </div>
-            
-            <div id="roadmap-result-step" style="display:none;">
-                <h2 style="color:var(--clr-primary)"><i class="fa-solid fa-map"></i> Your Roadmap</h2>
-                <div id="roadmap-content" style="margin-top:1.5rem;text-align:left;">
-                    <!-- Content injected here -->
-                </div>
-                <button onclick="closeModal('roadmap-modal'); document.getElementById('roadmap-result-step').style.display='none'; document.getElementById('roadmap-form-step').style.display='block';" class="btn btn-outline w-100" style="margin-top:1.5rem;">Close</button>
-            </div>
-        </div>
-    </div>
-
     <footer><p>© 2026 GeeksforGeeks Campus Club RIT. All rights reserved.</p></footer>
-    <script src="js/script.js"></script>
-    <script src="js/gamification.js"></script>
+
     <script>
-        function generateRoadmap(e) {
-            e.preventDefault();
-            const year = document.getElementById('roadmap-year').value;
-            const goal = document.getElementById('roadmap-goal').value;
-            
-            let plan = '';
-            
-            if (goal === 'faang') {
-                plan = `
-                    <h4 style="margin-bottom:1rem;">FAANG Prep Path</h4>
-                    <ul style="list-style-type:disc;padding-left:1.5rem;color:var(--clr-text-muted);display:flex;flex-direction:column;gap:0.8rem;">
-                        <li><strong>Month 1-2:</strong> Solidify Data Structures (Arrays, Strings, HashMaps).</li>
-                        <li><strong>Month 3-4:</strong> Master Algorithms (Binary Search, DP, Graphs). Learn BFS/DFS deeply.</li>
-                        <li><strong>Month 5:</strong> System Design basics (Load balancing, Caching, DB Scaling).</li>
-                        <li><strong>Month 6:</strong> Mock interviews and LeetCode hard problems. Apply with referrals.</li>
-                    </ul>`;
-            } else if (goal === 'web') {
-                plan = `
-                    <h4 style="margin-bottom:1rem;">Full Stack Developer Path</h4>
-                    <ul style="list-style-type:disc;padding-left:1.5rem;color:var(--clr-text-muted);display:flex;flex-direction:column;gap:0.8rem;">
-                        <li><strong>Frontend Basics:</strong> HTML, CSS styling, Javascript (DOM, Promises, ES6).</li>
-                        <li><strong>Frontend Framework:</strong> React.js, Context API, Redux/Zustand.</li>
-                        <li><strong>Backend:</strong> Node.js, Express.js, REST APIs.</li>
-                        <li><strong>Database:</strong> MongoDB/PostgreSQL schemas and queries.</li>
-                        <li><strong>Deployment:</strong> Vercel for frontend, Render/Railway for backend.</li>
-                    </ul>`;
-            } else if (goal === 'ml') {
-                plan = `
-                    <h4 style="margin-bottom:1rem;">Machine Learning Path</h4>
-                    <ul style="list-style-type:disc;padding-left:1.5rem;color:var(--clr-text-muted);display:flex;flex-direction:column;gap:0.8rem;">
-                        <li><strong>Prerequisites:</strong> Python, Linear Algebra, Calculus basics.</li>
-                        <li><strong>Data Handling:</strong> Pandas, NumPy, Matplotlib for data visualization.</li>
-                        <li><strong>Classic ML:</strong> Scikit-Learn (Regressions, SVMs, Random Forests).</li>
-                        <li><strong>Deep Learning:</strong> PyTorch or TensorFlow fundamentals (Neural Networks, CNNs).</li>
-                    </ul>`;
-            } else {
-                plan = `
-                    <h4 style="margin-bottom:1rem;">Competitive Programming Path</h4>
-                    <ul style="list-style-type:disc;padding-left:1.5rem;color:var(--clr-text-muted);display:flex;flex-direction:column;gap:0.8rem;">
-                        <li><strong>Language:</strong> Master C++ STL built-in functions.</li>
-                        <li><strong>Math & Number Theory:</strong> Sieve of Eratosthenes, Modular Arithmetic, GCD.</li>
-                        <li><strong>Advanced Data Structures:</strong> Segment Trees, Fenwick Trees, Disjoint Set.</li>
-                        <li><strong>Graph Algorithms:</strong> Dijkstra, Kruskal's, Strongly Connected Components.</li>
-                    </ul>`;
-            }
-            
-            document.getElementById('roadmap-form-step').style.display = 'none';
-            document.getElementById('roadmap-content').innerHTML = plan;
-            document.getElementById('roadmap-result-step').style.display = 'block';
+        const resourcesData = {
+            beginner: [
+                {
+                    icon: '📦', color: '#2f8d46',
+                    title: 'Arrays & Strings',
+                    desc: 'Master the building blocks of Data Structures. Learn traversal, manipulation, and common patterns.',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: Array Data Structure', url: 'https://www.geeksforgeeks.org/array-data-structure/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'Arrays Explained (Video)', url: 'https://www.youtube.com/watch?v=n60Dt5S3_es' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Practice Array Problems', url: 'https://www.geeksforgeeks.org/explore?page=1&category=Arrays' }
+                    ]
+                },
+                {
+                    icon: '🔁', color: '#10b981',
+                    title: 'Recursion Basics',
+                    desc: 'Understanding how functions call themselves, base cases, and recursive thinking.',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: Recursion Tutorial', url: 'https://www.geeksforgeeks.org/introduction-to-recursion-data-structure-and-algorithm-tutorials/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'Recursion Masterclass', url: 'https://www.youtube.com/watch?v=kHi1DUhp9kM' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Practice Recursion', url: 'https://www.geeksforgeeks.org/explore?page=1&category=Recursion' }
+                    ]
+                },
+                {
+                    icon: '🔗', color: '#3b82f6',
+                    title: 'Linked Lists',
+                    desc: 'Learn singly/doubly linked lists, reversal, cycle detection, and merging techniques.',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: Linked List Tutorial', url: 'https://www.geeksforgeeks.org/data-structures/linked-list/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'Linked Lists Deep Dive', url: 'https://www.youtube.com/watch?v=R9PTBwOzceo' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Practice Linked Lists', url: 'https://www.geeksforgeeks.org/explore?page=1&category=Linked%20List' }
+                    ]
+                },
+                {
+                    icon: '📚', color: '#8b5cf6',
+                    title: 'Stacks & Queues',
+                    desc: 'Understand LIFO/FIFO, application in parsing, and BFS.',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: Stack Tutorial', url: 'https://www.geeksforgeeks.org/stack-data-structure/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'Stack & Queue Basics', url: 'https://www.youtube.com/watch?v=RBSGKlAvoiM' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Practice Stack/Queue', url: 'https://www.geeksforgeeks.org/explore?page=1&category=Stack' }
+                    ]
+                }
+            ],
+            intermediate: [
+                {
+                    icon: '🌲', color: '#2f8d46',
+                    title: 'Trees & BST',
+                    desc: 'Binary trees, BST operations, traversals (inorder, preorder, postorder), and balanced trees.',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: Binary Tree Tutorial', url: 'https://www.geeksforgeeks.org/binary-tree-data-structure/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'Trees Complete Guide', url: 'https://www.youtube.com/watch?v=fAAZixBzIAI' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Practice Tree Problems', url: 'https://www.geeksforgeeks.org/explore?page=1&category=Tree' }
+                    ]
+                },
+                {
+                    icon: '📊', color: '#f59e0b',
+                    title: 'Sorting & Searching',
+                    desc: 'QuickSort, MergeSort, binary search patterns and variations.',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: Sorting Algorithms', url: 'https://www.geeksforgeeks.org/sorting-algorithms/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'Sorting Visualized', url: 'https://www.youtube.com/watch?v=pkkFqlG0Hds' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Practice Sorting', url: 'https://www.geeksforgeeks.org/explore?page=1&category=Sorting' }
+                    ]
+                },
+                {
+                    icon: '🕸️', color: '#ef4444',
+                    title: 'Graph Algorithms',
+                    desc: 'BFS, DFS, shortest paths (Dijkstra, Bellman-Ford), topological sort.',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: Graph Algorithms', url: 'https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'Graphs Full Course', url: 'https://www.youtube.com/watch?v=tWVWeAqZ0WU' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Practice Graphs', url: 'https://www.geeksforgeeks.org/explore?page=1&category=Graph' }
+                    ]
+                }
+            ],
+            advanced: [
+                {
+                    icon: '🧩', color: '#8b5cf6',
+                    title: 'Dynamic Programming',
+                    desc: 'Memoization, tabulation, classic DP problems (LCS, knapsack, edit distance).',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: DP Guide', url: 'https://www.geeksforgeeks.org/dynamic-programming/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'DP Masterclass', url: 'https://www.youtube.com/watch?v=oBt53YbR9Kk' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Practice DP', url: 'https://www.geeksforgeeks.org/explore?page=1&category=Dynamic%20Programming' }
+                    ]
+                },
+                {
+                    icon: '🏗️', color: '#3b82f6',
+                    title: 'System Design',
+                    desc: 'Scalability, load balancing, database sharding, caching, and microservices.',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: System Design Tutorial', url: 'https://www.geeksforgeeks.org/system-design-tutorial/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'System Design Primer', url: 'https://www.youtube.com/watch?v=FSR1s2b-l_I' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Common Interview Questions', url: 'https://www.geeksforgeeks.org/most-commonly-asked-system-design-interview-problems-questions/' }
+                    ]
+                },
+                {
+                    icon: '🌿', color: '#10b981',
+                    title: 'Segment Trees & Advanced DS',
+                    desc: 'Segment trees, Fenwick trees, tries, and advanced data structures.',
+                    links: [
+                        { type: 'article', icon: 'fa-solid fa-book', text: 'GFG: Segment Trees', url: 'https://www.geeksforgeeks.org/segment-tree-data-structure/' },
+                        { type: 'video', icon: 'fa-brands fa-youtube', text: 'Segment Tree Tutorial', url: 'https://www.youtube.com/watch?v=ZBHKZF5w4YU' },
+                        { type: 'practice', icon: 'fa-solid fa-code', text: 'Practice Segment Trees', url: 'https://www.geeksforgeeks.org/explore?page=1&category=Segment%20Tree' }
+                    ]
+                }
+            ]
+        };
+
+        const grid = document.getElementById('resources-grid');
+
+        function renderResources(level) {
+            grid.innerHTML = '';
+            const data = resourcesData[level] || [];
+            data.forEach(r => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                card.innerHTML = `
+                    <div class="card-icon" style="background:${r.color}22;color:${r.color};">${r.icon}</div>
+                    <h3>${r.title}</h3>
+                    <p class="desc">${r.desc}</p>
+                    <div class="resource-links">
+                        ${r.links.map(l => `
+                            <a href="${l.url}" target="_blank" class="res-link ${l.type}">
+                                <i class="${l.icon}"></i> ${l.text}
+                            </a>
+                        `).join('')}
+                    </div>`;
+                grid.appendChild(card);
+            });
         }
+
+        // Tab switching
+        document.querySelectorAll('.level-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderResources(tab.dataset.level);
+            });
+        });
+
+        renderResources('beginner');
     </script>
-    <!-- Dynamic Particles -->
-    <script src="js/floating-particles.js"></script>
+    <footer style="margin-top: 3rem; padding-bottom: 2rem;">
+        <p style="text-align: center; color: var(--clr-text-muted);">© 2026 GeeksforGeeks Campus Club RIT. All rights reserved. &nbsp;|&nbsp;
+            <a href="contact.html">Contact Us</a> &nbsp;|&nbsp;
+            <a href="admin.html" style="color:var(--clr-primary); font-weight:bold;">Admin Portal</a>
+        </p>
+    </footer>
+    <script src="js/script.js"></script>
 </body>
 </html>

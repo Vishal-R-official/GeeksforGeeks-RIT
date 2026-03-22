@@ -1,0 +1,167 @@
+# GeeksforGeeks Campus Club Website — Enhancement Plan
+
+Major upgrade to transform the existing GFG Campus Club website into a production-grade platform. All changes enhance — never replace — existing functionality.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Scope is large.** This plan covers all requested features but will be implemented in phases. Each phase builds on the previous one.
+
+> [!WARNING]
+> **Google OAuth & Admin Portal** require setting up Google Cloud Console credentials (Client ID/Secret). You'll need to configure these in your [.env](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/.env) after implementation.
+
+> [!CAUTION]
+> **GFG Profile Analyzer** — GeeksforGeeks doesn't have a public API. We'll use Gemini AI to generate realistic analysis based on the profile URL (the AI will infer data from public profile patterns). True scraping would require a proxy/headless browser setup beyond this scope.
+
+---
+
+## Proposed Changes
+
+### Phase 1: Hero Section & 3D Model
+
+#### [MODIFY] [threejs-bg.js](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/js/threejs-bg.js)
+- Replace Torus Knot with a **coding-themed 3D scene**: floating code brackets `< >`, a terminal/monitor shape, orbiting particles
+- Switch from drag-to-rotate → **mouse-hover parallax** (model follows cursor smoothly)
+- Remove all click-interaction code
+- Add depth-of-field effect with layered elements at different z-positions
+- Optimize: reduce geometry complexity, use `BufferGeometry`, cap pixel ratio
+
+#### [MODIFY] [index.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/index.html)
+- Remove "Click to interact" overlay text (line 163)
+
+---
+
+### Phase 2: AI Mentor — Full-Screen Chat
+
+#### [MODIFY] [ai-mentor.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/ai-mentor.html)
+- Convert to **full-screen immersive chat** (100vh, no sidebar on mobile)
+- Add **suggestion buttons** below the welcome message (quick prompts like "Explain Binary Search", "What is DP?", "Review my code")
+- Add **"AI is typing..."** animation with animated dots
+- Add **clear chat** button
+- Remove the email prompt popup — use existing `localStorage` silently
+- Improve spacing, message bubbles, code block rendering
+
+---
+
+### Phase 3: Learning Path + Resources
+
+#### [MODIFY] [learning-path.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/learning-path.html)
+- Add **curated resource links per topic**: "Read Article" (GFG link), "Watch Video" (YouTube), "Practice Problems"
+- Expand roadmap data with 3 more paths (Competitive-Beginner, Placement-Intermediate, etc.)
+- Add **"Save Roadmap"** button (stores to localStorage + MongoDB)
+- Add **"Continue Learning"** button that resumes last saved path
+- Enhance week cards with resource links
+
+#### [MODIFY] [resources.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/resources.html)
+- Add **video links** (YouTube embed or link) for each resource card
+- Add "Practice Problems" link for each topic
+- Make each resource card a complete learning hub entry
+
+---
+
+### Phase 4: Dashboard Upgrade
+
+#### [MODIFY] [dashboard.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/dashboard.html)
+- Add **activity feed** section (recent actions: problems solved, events attended)
+- Add **rank badge** display with icon
+- Enhance streak card with flame emoji animation
+- Add difficulty split **doughnut chart** (already coded, ensure it renders with fallback data)
+- Remove email prompt popup — use localStorage silently
+- Add fallback mock data so charts always render even without API
+
+---
+
+### Phase 5: Gamification System
+
+#### [MODIFY] [gamification.js](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/js/gamification.js)
+- Add **badge definitions**: DSA Starter, Problem Solver, Contest Warrior, Event Champion
+- Add **badge unlock animation** (confetti + card reveal)  
+- Add **level progress bar** that shows visually on pages
+- Hook into more events: blog read (+10), roadmap completion (+30), profile analysis (+20)
+
+#### [MODIFY] [dashboard.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/dashboard.html)
+- Add **badges section** — grid of badge cards showing earned/locked badges
+- Add **level progress bar** in the header area
+
+---
+
+### Phase 6: Community Page — Team Finder
+
+#### [MODIFY] [community.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/community.html)
+- Add **filter bar** (dropdowns for role, tech stack)
+- Add **user avatars** (initial-based colored circles)
+- Add **status indicators** (online/offline dot)
+- Add **"Members looking for teams"** count
+- Enhanced team cards with member count and deadline
+
+---
+
+### Phase 7: GFG Profile Analyzer
+
+#### [MODIFY] [profile-analyzer.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/profile-analyzer.html)
+- Replace mock data with **AI-powered analysis** using the Gemini API
+- When user enters a GFG profile URL → backend sends URL to Gemini → gets structured analysis
+- Display real stats with **pie chart** (difficulty split) + **bar chart** (topic mastery)
+- Remove email prompt — use localStorage silently
+
+#### [MODIFY] [server.js](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/server.js)
+- Add `/api/analyze-profile` endpoint that uses Gemini to analyze GFG profile
+- Parse AI response into structured JSON (total, easy, medium, hard, rank, strengths, weaknesses)
+
+---
+
+### Phase 8: Backend & Infrastructure
+
+#### [MODIFY] [server.js](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/server.js)
+- Add **Nodemailer** SMTP integration for contact form → sends email on submission
+- Add **Google OAuth** routes (`/api/auth/google`, `/api/auth/callback`)
+- Add **admin routes** for CRUD operations on events, users, leaderboard, blogs
+- Add **seed data endpoint** `/api/seed` to populate with realistic dummy data
+- Schemas for: User (with Google auth), Event, Blog, LeaderboardEntry
+- Fix MongoDB Atlas: set `0.0.0.0/0` whitelist recommendation in comments
+
+#### [NEW] [admin.html](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/admin.html)
+- Full admin dashboard with tabbed interface: Events, Users, Leaderboard, Blogs, Messages
+- CRUD forms for each entity
+- Protected route (checks if user is admin)
+
+#### [MODIFY] [package.json](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/package.json)
+- Add `nodemailer` dependency
+
+---
+
+### Phase 9: UX Cleanup & Animations
+
+#### [MODIFY] Multiple HTML files
+- **Remove** all `prompt()` calls for email collection — use silent localStorage detection
+- Add smooth **scroll-triggered fade-in** animations via Intersection Observer
+- Add **card lift effect** (subtle translateY + shadow on hover) globally
+- Ensure all pages are fully responsive on mobile
+- Remove any non-standard permission requests
+
+#### [MODIFY] [components.css](file:///c:/Users/visha/OneDrive/Desktop/project/GeeksForGeeks/css/components.css)
+- Add `.fade-in-up` animation class
+- Add `.card-lift` hover utility
+- Add scroll-based reveal animation CSS
+
+---
+
+## Verification Plan
+
+### Browser Testing
+1. Start server: `cd c:\Users\visha\OneDrive\Desktop\project\GeeksForGeeks && node server.js`
+2. Open browser to `http://localhost:3000`
+3. Verify each page:
+   - **Home**: 3D model responds to mouse hover (no click), no "click to interact" text, smooth animation
+   - **AI Mentor**: Full-screen chat, suggestion buttons visible, typing animation works
+   - **Learning Path**: Generate roadmap → see resource links (GFG, YouTube, Practice), save/load works
+   - **Dashboard**: Charts render, streak counter visible, badges section, activity feed
+   - **Community**: Filters work, avatars visible, status dots shown
+   - **Profile Analyzer**: Enter GFG URL → get AI-generated analysis with charts
+   - **Contact**: Submit → email is sent (verify SMTP config)
+   - **Admin**: admin.html loads with tabbed CRUD interface
+
+### User Manual Verification
+- Open each page on mobile viewport (Chrome DevTools device mode) to verify responsiveness
+- Verify no email popups appear on any page
+- Check that localStorage-based gamification persists across page reloads

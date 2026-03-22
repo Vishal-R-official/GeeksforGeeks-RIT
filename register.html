@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         .register-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 5% 80px; }
         .register-card {
@@ -46,14 +47,25 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="ai-mentor.html">AI Mentor</a></li>
                 <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="learning-path.html">Learning Path</a></li>
-                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Tools <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-path.html">Learning Path</a></li>
+                        <li><a href="profile-analyzer.html">GFG Analyzer</a></li>
+                    </ul>
+                </li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="resources.html">Resources</a></li>
-                <li><a href="community.html">Community</a></li>
-                <li><a href="blog.html">Blogs</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Community <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="community.html">Team Finder</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </li>
             </ul>
+            <div class="nav-auth"><a href="register.html" class="active" class="btn btn-primary small" style="text-decoration:none; white-space:nowrap;"><i class="fa-solid fa-user-plus"></i> Join Us</a></div>
             <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
         </div>
     </nav>
@@ -66,6 +78,14 @@
             </div>
             <h2>Join GFG Club</h2>
             <p class="subtitle">Become a member of RIT's largest coding community</p>
+
+            <div id="google-signin-container" style="display:flex; justify-content:center; margin-bottom:1.5rem;"></div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:1.5rem;">
+                <hr style="flex:1; border-color:var(--clr-border);">
+                <span style="padding:0 10px; color:var(--clr-text-muted); font-size:0.85rem; font-weight:600;">OR REGISTER MANUALLY</span>
+                <hr style="flex:1; border-color:var(--clr-border);">
+            </div>
 
             <form id="registration-form">
                 <div class="form-group">

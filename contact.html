@@ -14,6 +14,7 @@
         .success-msg { display:none; background:rgba(47,141,70,0.1); border:1px solid var(--clr-primary); border-radius:var(--radius-md); padding:1.5rem; text-align:center; margin-top:1rem; }
         .success-msg i { font-size:2rem; color:var(--clr-primary); display:block; margin-bottom:0.5rem; }
     </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -23,15 +24,25 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="ai-mentor.html">AI Mentor</a></li>
                 <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="learning-path.html">Learning Path</a></li>
-                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Tools <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-path.html">Learning Path</a></li>
+                        <li><a href="profile-analyzer.html">GFG Analyzer</a></li>
+                    </ul>
+                </li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="resources.html">Resources</a></li>
-                <li><a href="community.html">Community</a></li>
-                <li><a href="blog.html">Blogs</a></li>
-                <li><a href="contact.html" class="active">Contact</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Community <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="community.html">Team Finder</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="contact.html" class="active">Contact Us</a></li>
+                    </ul>
+                </li>
             </ul>
-            <a href="register.html" class="btn btn-primary small">Join Us</a>
+            <div class="nav-auth"><a href="register.html" class="btn btn-primary small" style="text-decoration:none; white-space:nowrap;"><i class="fa-solid fa-user-plus"></i> Join Us</a></div>
             <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
         </div>
     </nav>

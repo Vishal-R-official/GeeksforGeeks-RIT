@@ -8,7 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/components.css?v=3">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         /* Live Feed Panel */
         .activity-feed-section {
@@ -99,6 +100,55 @@
         .preview-stat h3 { font-size: 2rem; color: var(--clr-primary); margin-bottom: 0.2rem; }
         .preview-stat p { color: var(--clr-text-muted); font-size: 0.85rem; margin:0; }
         @media(max-width: 900px) { .feed-grid { grid-template-columns: 1fr; } }
+
+        /* Nav Auth styling */
+        .nav-auth {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .btn.small {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+        .hero-section { 
+            position: relative; 
+            overflow: hidden; 
+            z-index: 10; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #hero-3d-model {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: -50; /* Between 2D background and text */
+            pointer-events: none;
+            opacity: 0.85; /* Significantly more visible */
+        }
+        #canvas3d {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -100; /* Absolute background */
+            pointer-events: none;
+        }
+        .hero-container { 
+            position: relative; 
+            z-index: 20; 
+            pointer-events: none; /* Let clicks pass to sub-elements */
+        }
+        .hero-content { 
+            position: relative; 
+            z-index: 30; 
+            pointer-events: auto; /* Enable buttons */
+        }
     </style>
 </head>
 <body>
@@ -112,15 +162,30 @@
                 <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="ai-mentor.html">AI Mentor</a></li>
                 <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="learning-path.html">Learning Path</a></li>
-                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Tools <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-path.html">Learning Path</a></li>
+                        <li><a href="profile-analyzer.html">GFG Analyzer</a></li>
+                    </ul>
+                </li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="resources.html">Resources</a></li>
-                <li><a href="community.html">Community</a></li>
-                <li><a href="blog.html">Blogs</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Community <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="community.html">Team Finder</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </li>
             </ul>
-            <a href="register.html" class="btn btn-primary small" style="pointer-events:auto;">Join Us</a>
+            <!-- Auth area – populated by script.js, defaults to Join Us -->
+            <div class="nav-auth" id="nav-auth-main">
+                <a href="register.html" class="btn btn-primary small" style="text-decoration:none; white-space:nowrap;">
+                    <i class="fa-solid fa-user-plus"></i> Join Us
+                </a>
+            </div>
             <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
         </div>
     </nav>
@@ -146,6 +211,8 @@
     <main>
         <!-- Hero Section -->
         <section id="home" class="hero-section">
+            <canvas id="canvas3d"></canvas>
+            <div id="hero-3d-model"></div>
             <div class="hero-container">
                 <div class="hero-content">
                     <div class="badge"><i class="fa-solid fa-circle-check"></i> Official Campus Chapter</div>
@@ -154,13 +221,6 @@
                     <div class="hero-buttons">
                         <a href="register.html" class="btn btn-primary">Join Community <i class="fa-solid fa-arrow-right"></i></a>
                         <a href="resources.html" class="btn btn-secondary">Explore Resources</a>
-                    </div>
-                </div>
-                <!-- Three.js 3D Canvas -->
-                <div class="hero-3d-model">
-                    <div class="spline-placeholder" id="spline-container">
-                        <canvas id="canvas3d" title="Click to interact!"></canvas>
-                        <div style="position:absolute;bottom:18px;right:22px;font-size:0.75rem;color:rgba(47,141,70,0.6);pointer-events:none;display:flex;align-items:center;gap:0.3rem;"><i class="fa-solid fa-computer-mouse"></i> Click to interact</div>
                     </div>
                 </div>
             </div>
@@ -172,7 +232,7 @@
             </div>
         </section>
 
-        <!-- Live Activity Feed (Unique Feature) -->
+        <!-- Live Activity Feed -->
         <section class="activity-feed-section" id="activity-feed">
             <div class="feed-grid">
                 <div class="feed-intro">
@@ -254,20 +314,20 @@
     </main>
 
     <footer>
-        <p>© 2026 GeeksforGeeks Campus Club RIT. All rights reserved. &nbsp;|&nbsp;
-            <a href="contact.html">Contact Us</a>
+        <p>&copy; 2026 GeeksforGeeks Campus Club RIT. All rights reserved. &nbsp;|&nbsp;
+            <a href="contact.html">Contact Us</a> &nbsp;|&nbsp;
+            <a href="admin.html" style="color:var(--clr-primary); font-weight:bold;">Admin Portal</a>
         </p>
     </footer>
 
     <!-- Three.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <!-- Custom JS -->
-    <script src="js/script.js"></script>
-    <script src="js/particles-config.js"></script>
-    <script src="js/threejs-bg.js"></script>
+    <script src="js/script.js?v=4"></script>
+    <script src="js/neural-bg.js?v=4"></script>
+    <script src="js/hero-model.js?v=1"></script>
     <script src="js/activity-feed.js"></script>
-    <script src="js/gamification.js"></script>
-    <!-- Dynamic Particles -->
+    <script src="js/gamification.js?v=1"></script>
     <script src="js/floating-particles.js"></script>
 </body>
 </html>

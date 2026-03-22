@@ -8,30 +8,98 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         .page-hero { background: linear-gradient(135deg, var(--clr-bg-surface) 0%, #0a200f 100%); padding: 140px 5% 60px; text-align:center; border-bottom:1px solid var(--clr-border); }
         .page-hero p { color:var(--clr-text-muted); max-width:600px; margin:0 auto; font-size:1.1rem; }
-        .lb-row { display:flex; align-items:center; padding:1rem; border-bottom:1px solid rgba(255,255,255,0.05); gap:1rem; transition: background 0.2s; border-radius: var(--radius-sm); }
-        .lb-row:hover { background: var(--clr-bg-surface); }
+
+        /* Leaderboard */
+        .lb-row { display:flex; align-items:center; padding:0.9rem 1rem; border-bottom:1px solid rgba(255,255,255,0.04); gap:0.8rem; transition: background 0.2s; border-radius: var(--radius-sm); }
+        .lb-row:hover { background: rgba(47,141,70,0.05); }
         .lb-row:last-child { border-bottom:none; }
-        .lb-rank { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.9rem; background:var(--clr-bg-surface); }
+        .lb-rank { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.85rem; background:var(--clr-bg-surface); flex-shrink:0; }
         .lb-rank.gold { background:#ffd700; color:#000; }
         .lb-rank.silver { background:#c0c0c0; color:#000; }
         .lb-rank.bronze { background:#cd7f32; color:#000; }
-        .lb-name { flex:1; font-weight:600; color:var(--clr-text-heading); }
-        .lb-score { color:var(--clr-primary); font-weight:700; }
-        .lb-badge { font-size:1.1rem; }
-        .team-card-post { background:var(--clr-bg-card); border:1px solid var(--clr-border); border-radius:var(--radius-md); padding:1.5rem; transition:all 0.3s; }
-        .team-card-post:hover { box-shadow: 0 6px 24px rgba(47,141,70,0.15); border-color:rgba(47,141,70,0.4); }
-        .tc-header { display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem; }
-        .skill-tags { display:flex; gap:0.5rem; flex-wrap:wrap; margin:1rem 0; }
-        .skill-tag { padding:3px 10px; background:var(--clr-primary-light); color:var(--clr-primary); border-radius:20px; font-size:0.8rem; font-weight:600; }
-        .challenge-card { background:linear-gradient(135deg, var(--clr-bg-card), #0a200f); border:1px solid var(--clr-primary-light); border-radius:var(--radius-lg); padding:2rem; }
-        .diff-badge { padding:3px 10px; border-radius:20px; font-size:0.8rem; font-weight:700; }
+        .lb-avatar { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0; }
+        .lb-name { flex:1; font-weight:600; color:var(--clr-text-heading); font-size:0.92rem; }
+        .lb-score { color:var(--clr-primary); font-weight:700; font-size:0.88rem; }
+        .lb-badge { font-size:1rem; }
+
+        /* Team Finder */
+        .team-card-post { background:var(--clr-bg-card); border:1px solid var(--clr-border); border-radius:var(--radius-md); padding:1.3rem; transition:all 0.3s; }
+        .team-card-post:hover { box-shadow: 0 6px 24px rgba(47,141,70,0.12); border-color:rgba(47,141,70,0.3); transform:translateY(-2px); }
+        .tc-header { display:flex; justify-content:space-between; align-items:start; margin-bottom:0.8rem; }
+        .skill-tags { display:flex; gap:0.4rem; flex-wrap:wrap; margin:0.8rem 0; }
+        .skill-tag { padding:3px 10px; background:var(--clr-primary-light); color:var(--clr-primary); border-radius:20px; font-size:0.75rem; font-weight:600; }
+        .challenge-card { background:linear-gradient(135deg, var(--clr-bg-card), #0a200f); border:1px solid var(--clr-primary-light); border-radius:var(--radius-lg); padding:1.8rem; }
+        .diff-badge { padding:3px 10px; border-radius:20px; font-size:0.78rem; font-weight:700; }
         .diff-hard { background:rgba(239,68,68,0.15); color:#ef4444; }
         .diff-medium { background:rgba(245,158,11,0.15); color:#f59e0b; }
         .diff-easy { background:rgba(47,141,70,0.15); color:#2f8d46; }
-        .progress-ring { width:120px; height:120px; margin: 0 auto 1.5rem; }
+
+        /* Filters */
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar select {
+            padding: 8px 14px;
+            background: var(--clr-bg-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-sm);
+            color: var(--clr-text-main);
+            font-size: 0.85rem;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            font-family: var(--font-body);
+        }
+
+        .filter-bar select:focus { border-color: var(--clr-primary); }
+
+        .team-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.78rem;
+            color: var(--clr-text-muted);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-dot.online { background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.5); }
+        .status-dot.busy { background: #f59e0b; }
+        .status-dot.offline { background: #6b7280; }
+
+        .member-avatars {
+            display: flex;
+            margin-top: 0.5rem;
+        }
+
+        .member-avatars .mini-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: -8px;
+            border: 2px solid var(--clr-bg-card);
+        }
+
+        .member-avatars .mini-avatar:first-child { margin-left: 0; }
     </style>
 </head>
 <body>
@@ -42,15 +110,25 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="ai-mentor.html">AI Mentor</a></li>
                 <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="learning-path.html">Learning Path</a></li>
-                <li><a href="profile-analyzer.html">Analyzer</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Tools <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="learning-path.html">Learning Path</a></li>
+                        <li><a href="profile-analyzer.html">GFG Analyzer</a></li>
+                    </ul>
+                </li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="resources.html">Resources</a></li>
-                <li><a href="community.html" class="active">Community</a></li>
-                <li><a href="blog.html">Blogs</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Community <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="community.html" class="active">Team Finder</a></li>
+                        <li><a href="blog.html">Blog & Updates</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </li>
             </ul>
-            <a href="register.html" class="btn btn-primary small">Join Us</a>
+            <div class="nav-auth"><a href="register.html" class="btn btn-primary small" style="text-decoration:none; white-space:nowrap;"><i class="fa-solid fa-user-plus"></i> Join Us</a></div>
             <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
         </div>
     </nav>
@@ -67,41 +145,63 @@
                 <!-- Leaderboard -->
                 <div class="panel">
                     <h3><i class="fa-solid fa-trophy" style="color:#ffd700"></i> Top Coders — Leaderboard</h3>
-                    <p style="color:var(--clr-text-muted);font-size:0.9rem;margin-bottom:1.5rem;">Based on problems solved, events attended, and points earned.</p>
+                    <p style="color:var(--clr-text-muted);font-size:0.85rem;margin-bottom:1.2rem;">Based on problems solved, events attended, and points earned.</p>
                     <div id="leaderboard-list">
-                        <div class="lb-row"><div class="lb-rank gold">1</div><div class="lb-name">Rahul Gupta</div><div class="lb-score">2450 pts</div><div class="lb-badge">⭐</div></div>
-                        <div class="lb-row"><div class="lb-rank silver">2</div><div class="lb-name">Priya Sharma</div><div class="lb-score">2100 pts</div><div class="lb-badge">🏅</div></div>
-                        <div class="lb-row"><div class="lb-rank bronze">3</div><div class="lb-name">Aman Singh</div><div class="lb-score">1950 pts</div><div class="lb-badge">🎖️</div></div>
-                        <div class="lb-row"><div class="lb-rank">4</div><div class="lb-name">Neha Patel</div><div class="lb-score">1800 pts</div></div>
-                        <div class="lb-row"><div class="lb-rank">5</div><div class="lb-name">Karan Kumar</div><div class="lb-score">1650 pts</div></div>
-                        <div class="lb-row"><div class="lb-rank">6</div><div class="lb-name">Sarah Wood</div><div class="lb-score">1500 pts</div></div>
+                        <div class="lb-row"><div class="lb-rank gold">1</div><div class="lb-avatar" style="background:#2f8d46;color:#fff;">RG</div><div class="lb-name">Rahul Gupta</div><div class="lb-score">2450 pts</div><div class="lb-badge">⭐</div></div>
+                        <div class="lb-row"><div class="lb-rank silver">2</div><div class="lb-avatar" style="background:#8b5cf6;color:#fff;">PS</div><div class="lb-name">Priya Sharma</div><div class="lb-score">2100 pts</div><div class="lb-badge">🏅</div></div>
+                        <div class="lb-row"><div class="lb-rank bronze">3</div><div class="lb-avatar" style="background:#3b82f6;color:#fff;">AS</div><div class="lb-name">Aman Singh</div><div class="lb-score">1950 pts</div><div class="lb-badge">🎖️</div></div>
+                        <div class="lb-row"><div class="lb-rank">4</div><div class="lb-avatar" style="background:#f59e0b;color:#fff;">NP</div><div class="lb-name">Neha Patel</div><div class="lb-score">1800 pts</div></div>
+                        <div class="lb-row"><div class="lb-rank">5</div><div class="lb-avatar" style="background:#ef4444;color:#fff;">KK</div><div class="lb-name">Karan Kumar</div><div class="lb-score">1650 pts</div></div>
+                        <div class="lb-row"><div class="lb-rank">6</div><div class="lb-avatar" style="background:#06b6d4;color:#fff;">SW</div><div class="lb-name">Sarah Wood</div><div class="lb-score">1500 pts</div></div>
+                        <div class="lb-row"><div class="lb-rank">7</div><div class="lb-avatar" style="background:#10b981;color:#fff;">VR</div><div class="lb-name">Vikram Reddy</div><div class="lb-score">1420 pts</div></div>
+                        <div class="lb-row"><div class="lb-rank">8</div><div class="lb-avatar" style="background:#ec4899;color:#fff;">AR</div><div class="lb-name">Aisha Rao</div><div class="lb-score">1350 pts</div></div>
                     </div>
-                    <div style="margin-top:1.5rem;">
+                    <div style="margin-top:1.2rem;">
                         <a href="register.html" class="btn btn-outline w-100">Join & Climb the Ranks <i class="fa-solid fa-chart-line"></i></a>
                     </div>
                 </div>
 
-                <!-- Weekly Challenge + Team Finder -->
+                <!-- Right Column -->
                 <div style="display:flex;flex-direction:column;gap:1.5rem;">
+                    <!-- Weekly Challenge -->
                     <div class="challenge-card">
                         <h3><i class="fa-solid fa-keyboard" style="color:var(--clr-primary)"></i> Weekly Challenge</h3>
-                        <div style="margin:1.5rem 0;background:var(--clr-bg-main);padding:1.2rem;border-radius:var(--radius-md);border-left:4px solid var(--clr-primary);">
-                            <h4 style="margin-bottom:0.5rem;">Find the longest palindromic substring</h4>
-                            <p style="color:var(--clr-text-muted);font-size:0.9rem;margin-bottom:1rem;">Given a string s, return the longest palindromic substring in s.</p>
-                            <div style="display:flex;align-items:center;gap:1rem;">
+                        <div style="margin:1.2rem 0;background:var(--clr-bg-main);padding:1.2rem;border-radius:var(--radius-md);border-left:4px solid var(--clr-primary);">
+                            <h4 style="margin-bottom:0.4rem;">Find the longest palindromic substring</h4>
+                            <p style="color:var(--clr-text-muted);font-size:0.88rem;margin-bottom:0.8rem;">Given a string s, return the longest palindromic substring in s.</p>
+                            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
                                 <span class="diff-badge diff-hard">Hard</span>
-                                <span style="color:var(--clr-text-muted);font-size:0.85rem;"><i class="fa-solid fa-star" style="color:#ffd700"></i> 500 Points</span>
-                                <span style="color:var(--clr-text-muted);font-size:0.85rem;"><i class="fa-solid fa-clock"></i> 4 days left</span>
+                                <span style="color:var(--clr-text-muted);font-size:0.82rem;"><i class="fa-solid fa-star" style="color:#ffd700"></i> 500 Points</span>
+                                <span style="color:var(--clr-text-muted);font-size:0.82rem;"><i class="fa-solid fa-clock"></i> 4 days left</span>
                             </div>
                         </div>
                         <a href="https://leetcode.com/problems/longest-palindromic-substring/" target="_blank" class="btn btn-primary w-100">Solve on LeetCode <i class="fa-solid fa-external-link"></i></a>
                     </div>
 
+                    <!-- Team Finder -->
                     <div class="panel">
                         <h3><i class="fa-solid fa-users-viewfinder" style="color:var(--clr-primary)"></i> Hackathon Team Finder</h3>
-                        <p style="color:var(--clr-text-muted);font-size:0.9rem;margin-bottom:1.5rem;">Looking for teammates for your next hackathon?</p>
-                        <div style="display:flex;flex-direction:column;gap:1rem;">
-                            <div class="team-card-post">
+                        <p style="color:var(--clr-text-muted);font-size:0.85rem;margin-bottom:1rem;">Looking for teammates for your next hackathon?</p>
+
+                        <div class="filter-bar">
+                            <select id="filter-role">
+                                <option value="">All Roles</option>
+                                <option value="frontend">Frontend Dev</option>
+                                <option value="backend">Backend Dev</option>
+                                <option value="ml">ML Engineer</option>
+                                <option value="designer">UI/UX Designer</option>
+                            </select>
+                            <select id="filter-stack">
+                                <option value="">All Tech Stacks</option>
+                                <option value="react">React</option>
+                                <option value="python">Python</option>
+                                <option value="node">Node.js</option>
+                                <option value="flutter">Flutter</option>
+                            </select>
+                        </div>
+
+                        <div id="team-list" style="display:flex;flex-direction:column;gap:0.8rem;">
+                            <div class="team-card-post" data-role="frontend" data-stack="react">
                                 <div class="tc-header">
                                     <div><strong>CodeRIT 2.0</strong><br><small style="color:var(--clr-text-muted)">Looking for 1 Frontend Dev</small></div>
                                     <button onclick="openModal('apply-modal')" class="btn btn-outline small">Apply</button>
@@ -109,14 +209,48 @@
                                 <div class="skill-tags">
                                     <span class="skill-tag">React</span><span class="skill-tag">CSS</span><span class="skill-tag">Figma</span>
                                 </div>
+                                <div class="member-avatars">
+                                    <div class="mini-avatar" style="background:#2f8d46;color:#fff;">RG</div>
+                                    <div class="mini-avatar" style="background:#3b82f6;color:#fff;">PS</div>
+                                    <div class="mini-avatar" style="background:var(--clr-bg-surface);color:var(--clr-text-muted);">+1</div>
+                                </div>
+                                <div class="team-meta">
+                                    <span><span class="status-dot online"></span> 2/3 members</span>
+                                    <span><i class="fa-solid fa-clock"></i> Deadline: Oct 22</span>
+                                </div>
                             </div>
-                            <div class="team-card-post">
+                            <div class="team-card-post" data-role="ml" data-stack="python">
                                 <div class="tc-header">
                                     <div><strong>AI Sprint Challenge</strong><br><small style="color:var(--clr-text-muted)">Need an ML Engineer</small></div>
                                     <button onclick="openModal('apply-modal')" class="btn btn-outline small">Apply</button>
                                 </div>
                                 <div class="skill-tags">
                                     <span class="skill-tag">Python</span><span class="skill-tag">ML</span><span class="skill-tag">TensorFlow</span>
+                                </div>
+                                <div class="member-avatars">
+                                    <div class="mini-avatar" style="background:#8b5cf6;color:#fff;">AS</div>
+                                    <div class="mini-avatar" style="background:var(--clr-bg-surface);color:var(--clr-text-muted);">+2</div>
+                                </div>
+                                <div class="team-meta">
+                                    <span><span class="status-dot busy"></span> 1/3 members</span>
+                                    <span><i class="fa-solid fa-clock"></i> Deadline: Nov 5</span>
+                                </div>
+                            </div>
+                            <div class="team-card-post" data-role="backend" data-stack="node">
+                                <div class="tc-header">
+                                    <div><strong>Campus App Hackathon</strong><br><small style="color:var(--clr-text-muted)">Looking for Backend Dev</small></div>
+                                    <button onclick="openModal('apply-modal')" class="btn btn-outline small">Apply</button>
+                                </div>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Node.js</span><span class="skill-tag">MongoDB</span><span class="skill-tag">Express</span>
+                                </div>
+                                <div class="member-avatars">
+                                    <div class="mini-avatar" style="background:#ef4444;color:#fff;">NP</div>
+                                    <div class="mini-avatar" style="background:#10b981;color:#fff;">KK</div>
+                                </div>
+                                <div class="team-meta">
+                                    <span><span class="status-dot online"></span> 2/4 members</span>
+                                    <span><i class="fa-solid fa-clock"></i> Deadline: Nov 12</span>
                                 </div>
                             </div>
                         </div>
@@ -149,7 +283,7 @@
             <span class="close-modal" onclick="closeModal('post-modal')">&times;</span>
             <h2>Post Team Requirement</h2>
             <p style="color:var(--clr-text-muted);margin-bottom:1.5rem;">Find the perfect teammate for your next hackathon.</p>
-            <form onsubmit="event.preventDefault(); alert('Requirement posted to the community! (Will appear after review)'); closeModal('post-modal');">
+            <form onsubmit="event.preventDefault(); alert('Requirement posted to the community!'); closeModal('post-modal');">
                 <input type="text" placeholder="Event Name (e.g. CodeRIT 2.0)" required>
                 <input type="text" placeholder="Role Needed (e.g. Frontend Developer)" required>
                 <input type="text" placeholder="Required Skills (comma separated)" required>
@@ -159,8 +293,34 @@
         </div>
     </div>
 
-    <footer><p>© 2026 GeeksforGeeks Campus Club RIT. All rights reserved.</p></footer>
+    <footer>
+        <p>© 2026 GeeksforGeeks Campus Club RIT. All rights reserved. &nbsp;|&nbsp;
+            <a href="contact.html">Contact Us</a> &nbsp;|&nbsp;
+            <a href="admin.html" style="color:var(--clr-primary); font-weight:bold;">Admin Portal</a>
+        </p>
+    </footer>
     <script src="js/script.js"></script>
     <script src="js/gamification.js"></script>
+
+    <script>
+        // Team Finder Filters
+        const filterRole = document.getElementById('filter-role');
+        const filterStack = document.getElementById('filter-stack');
+
+        function applyFilters() {
+            const role = filterRole.value;
+            const stack = filterStack.value;
+            document.querySelectorAll('.team-card-post').forEach(card => {
+                const cardRole = card.dataset.role;
+                const cardStack = card.dataset.stack;
+                const roleMatch = !role || cardRole === role;
+                const stackMatch = !stack || cardStack === stack;
+                card.style.display = (roleMatch && stackMatch) ? 'block' : 'none';
+            });
+        }
+
+        filterRole.addEventListener('change', applyFilters);
+        filterStack.addEventListener('change', applyFilters);
+    </script>
 </body>
 </html>
